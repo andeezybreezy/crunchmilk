@@ -14,78 +14,78 @@
   "jsonLdDescription": "Fuel Hedging Savings Calculator for Businesses: Calculate potential savings from fuel price hedging for your fleet or business. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Fuel Hedging Savings Calculator for Businesses</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"monthlyGallons\">Monthly Fuel Use (gallons)</label>\n      <input type=\"number\" id=\"monthlyGallons\" value=\"5000\" min=\"500\" max=\"100000\" step=\"500\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"currentPrice\">Current Fuel Price ($/gal)</label>\n      <input type=\"number\" id=\"currentPrice\" value=\"3.8\" min=\"2\" max=\"8\" step=\"0.05\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"hedgePrice\">Hedge Lock-in Price ($/gal)</label>\n      <input type=\"number\" id=\"hedgePrice\" value=\"3.9\" min=\"2\" max=\"8\" step=\"0.05\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"priceSpike\">Projected Crisis Price ($/gal)</label>\n      <input type=\"number\" id=\"priceSpike\" value=\"5.5\" min=\"3\" max=\"10\" step=\"0.1\" inputmode=\"decimal\">\n    </div>\n  </div>\n    <div class=\"input-group\">\n      <label for=\"hedgeMonths\">Hedge Duration (months)</label>\n      <input type=\"number\" id=\"hedgeMonths\" value=\"12\" min=\"3\" max=\"24\" step=\"3\" inputmode=\"decimal\">\n    </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Total Hedged Cost</div>\n        <div class=\"result-value\" id=\"hedgeCost\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Unhedged Cost (at spike)</div>\n        <div class=\"result-value\" id=\"unhegdedCost\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Potential Savings</div>\n        <div class=\"result-value\" id=\"savings\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Hedge Premium</div>\n        <div class=\"result-value\" id=\"hedgePremium\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Breakeven Fuel Price</div>\n        <div class=\"result-value\" id=\"breakeven\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This fuel hedging savings calculator for businesses uses established formulas to provide accurate results.",
+    "intro": "Four numbers drive this calculator: how much fuel you burn, what you'd lock in, what spot could spike to, and for how long. Multiply gallons × months × each price to get the two cost totals, then subtract to find what the hedge is worth in the scenario you entered.",
     "rules": [
       "Total hedged cost = monthly gallons × hedge price × months",
       "Savings = unhedged cost - hedged cost",
       "Premium = gallons × (hedge price - current price)"
     ],
-    "outro": "Results are estimates. Consult a professional for critical decisions."
+    "outro": "These figures model the scenario you entered, not a forecast — the real payoff depends on where spot fuel actually lands over the contract term. Run a few spike assumptions, including a mild one, before treating any single result as the case for or against hedging."
   },
   "faq": [
     {
-      "question": "What is fuel hedging?",
-      "answer": "Fuel hedging locks in a future purchase price for fuel using financial contracts. Airlines, trucking companies, and large fleets use hedging to protect against price spikes. Southwest Airlines famously saved $3.5 billion through fuel hedging during the 2008 oil spike."
+      "question": "What is fuel hedging, exactly?",
+      "answer": "It's locking in some or all of your future fuel purchases today at a set price, using a forward contract, a swap, or an options-based collar, instead of paying whatever the pump or rack charges on delivery day. Airlines and large trucking fleets use it because fuel is often their second-largest cost after labor, and a hedge converts an unpredictable expense into a fixed one for the contract term — at the cost of giving up any benefit if prices fall instead of rise."
     },
     {
-      "question": "Is the Fuel Hedging Savings Calculator for Businesses free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "What's the difference between a fuel hedge and a fuel surcharge?",
+      "answer": "A hedge is a financial contract your company buys from a bank, broker, or fuel supplier — you're locking in a price for yourself. A fuel surcharge is a clause in a customer contract that passes rising fuel costs through to the customer, usually indexed to a published benchmark like the DOE weekly diesel price. Many fleets use both: a surcharge shifts near-term risk to customers, while a hedge protects the base rate underneath it. If your contracts already carry a strong surcharge clause, the case for also paying a hedge premium weakens."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard geopolitics and energy markets formulas trusted by analysts and informed citizens. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "How much of my fuel volume should I hedge?",
+      "answer": "Most corporate fuel buyers hedge somewhere between 40% and 70% of expected volume rather than all of it, and ladder the hedges across different maturities so one bad lock-in doesn't set the price for your entire year. Hedging 100% removes all downside protection if you're wrong about direction — if spot falls, you're locked into paying above-market on every gallon instead of just some of them."
     },
     {
-      "question": "What monthly fuel use should I enter?",
-      "answer": "Enter the most accurate monthly fuel use value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "What is basis risk and why does it matter here?",
+      "answer": "Most fuel hedges are priced off a benchmark like NYMEX ULSD futures or Brent crude, not your local pump or rack price. Those two move together most of the time but not perfectly — regional supply disruptions, refinery outages, and local taxes can widen the gap to 10-30¢/gal. That mismatch, called basis risk, means your real invoice savings can come in lower than this calculator's hedge-price-vs-spot-price math suggests, even if your forecast for the benchmark itself turns out right."
     },
     {
-      "question": "Can I use this calculator on my phone?",
-      "answer": "Yes, the Fuel Hedging Savings Calculator for Businesses is fully responsive and works on any device — phone, tablet, or desktop. No app download needed."
+      "question": "What inputs give the most realistic result?",
+      "answer": "Use a trailing 3-6 month average of actual gallons burned rather than one unusually high or low month, the hedge price actually quoted by your broker or supplier (not a round-number guess), and a spike price drawn from a real historical event relevant to your region — the 2008 run-up, a Gulf Coast refinery outage, or a prior OPEC+ cut — rather than an arbitrary worst case."
     }
   ],
   "relatedTools": [],
   "category": "geopolitical-energy",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2026-12-01",
   "contentIntro": {
     "sections": [
       {
         "title": "What Is the Fuel Hedging Savings Calculator for Businesses?",
-        "body": "The Fuel Hedging Savings Calculator for Businesses is a free online tool designed for analysts and informed citizens who need quick, accurate calculations in the geopolitics and energy markets space. By entering your monthly fuel use, current fuel price, hedge lock-in price, you get instant results including total hedged cost, unhedged cost, potential savings. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "body": "Fuel hedging locks in some or all of a fleet's future fuel price today, using a financial contract rather than a handshake with the pump. This calculator runs the two numbers that matter when a broker, bank, or fuel supplier offers you a hedge: what you'd pay if you lock in their quoted price, and what you'd pay if nothing changes and the market later spikes to a price you specify yourself. Enter your monthly gallons burned, today's pump price, the price your hedge would lock in, a crisis-case spike price, and the contract length in months. The calculator multiplies gallons × months × price to produce total hedged cost and total unhedged cost under the spike scenario, then subtracts the two to show potential savings. It also isolates the hedge premium — what you're paying today, before any crisis happens, for that price protection — and a breakeven fuel price, the average spot price your fuel would need to hit over the contract term for the hedge to have been worth it."
       },
       {
         "title": "Why This Calculation Matters",
-        "body": "Getting total hedged cost right can make the difference between success and costly mistakes. In geopolitics and energy markets, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by analysts and informed citizens worldwide, giving you confidence that your numbers are correct. Use it to understand global dynamics with precision and avoid common pitfalls that trip up beginners."
+        "body": "A fuel hedge isn't insurance you can cancel if you don't end up needing it. Once you've locked a forward contract or swap at, say, $3.90/gal, you owe that price whether diesel settles at $3.00 or $6.00 a gallon. That asymmetry is what the hedge premium line exposes: it's the amount you're committing to pay above today's spot price, win or lose, for certainty. Most fleets and airlines hedge 40-70% of expected volume rather than all of it, so a bad bet on the locked tranche doesn't erase the benefit of falling prices on the uncovered portion. There's also basis risk to account for: a hedge priced off NYMEX ULSD futures or Brent crude won't track your local diesel pump price exactly, since that price carries its own refining margin, regional supply quirks, and taxes. That spread commonly runs 10-30¢/gal depending on region and season, and it's tracking error this calculator can't see directly — build in a buffer before comparing a broker's quoted hedge price against your actual delivered invoices."
       },
       {
         "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your monthly fuel use and need to find the right total hedged cost. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "body": "Reach for this before signing a hedge quote from a broker or fuel supplier, so you can see the breakeven price implied by their number rather than taking their pitch at face value. It's also useful for deciding what share of your volume to hedge — run the same spike scenario at different percentages of your monthly gallons to see how partial hedging changes the payoff — and for comparing a 6-month, 12-month, or 24-month term side by side, since longer terms typically carry a larger premium on top of a contango forward curve. Fleet managers weighing a fuel surcharge clause in a customer contract against hedging outright can use it the same way: model what the surcharge would effectively save versus what a direct hedge costs."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Monthly Fuel Use (gallons)",
-      "description": "Start by entering your monthly fuel use — this is the primary input for the calculation."
+      "title": "Enter Your Average Monthly Fuel Use",
+      "description": "Pull a trailing 3-6 month average from fuel cards or ELD/telematics data rather than one unusually high or low month — a single outlier month will skew both the hedged and unhedged totals."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: current fuel price, hedge lock-in price, projected crisis price, hedge duration. Each value refines the calculation for greater accuracy."
+      "title": "Add Today's Price and the Quoted Hedge Price",
+      "description": "Enter the current pump or rack price and the exact lock-in price your broker or supplier quoted — not a rounded guess. The gap between these two is your hedge premium before any crisis even happens."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Set a Realistic Spike Price and Term",
+      "description": "Base the crisis-case price on an actual past event relevant to your region — a Gulf Coast refinery outage, an OPEC+ cut, a 2008-style run-up — rather than an arbitrary worst case, and set the hedge duration to match the term actually on offer, typically 6-24 months."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your total hedged cost, unhedged cost, potential savings. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Read the Breakeven Price First",
+      "description": "Before looking at the savings figure, check the breakeven fuel price against where you realistically expect prices to land. If your honest forecast sits below breakeven, the hedge is likely to cost more than it saves in a calm year."
     }
   ],
   "tips": [
-    "Double-check your monthly fuel use before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both total hedged cost and unhedged cost — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to understand global dynamics.",
-    "If you're unsure about your hedge duration, start with a conservative estimate and adjust from there."
+    "Treat the hedge premium the calculator shows as the real cost of certainty — forward curves are usually in contango, so you're almost always paying something upfront for protection, spike or no spike.",
+    "Hedge a tranche, not your whole book: laddering 40-70% of expected volume across staggered maturities keeps one bad lock-in from dominating your fuel budget for the year.",
+    "Weigh the breakeven price against your realistic worst case, not just the spike scenario you plugged in — if your budget assumes fuel stays under breakeven, the hedge is more likely to cost you money than save it.",
+    "Check the hedge instrument's reference price (NYMEX ULSD, WTI, or your regional rack price) against your own delivered-price history; even a 15¢/gal mismatch on 5,000 gallons a month over 12 months is $9,000 of basis risk this calculator can't see.",
+    "Ask about counterparty credit before locking a multi-year hedge — a cheap quote from a thinly capitalized broker is worth less than a pricier one from a bank or supplier that will still honor the contract if prices move hard against them."
   ]
 }
