@@ -14,7 +14,7 @@
   "jsonLdDescription": "Estimate daily seed oil and linoleic acid consumption based on dining habits, cooking oil choices, packaged food consumption, and snacking frequency.",
   "calculatorHTML": "<div class=\"calc-card\">\n    <h2>Seed Oil Intake Calculator</h2>\n\n    <div class=\"input-group\">\n      <label for=\"restaurantMeals\">Restaurant/Takeout Meals per Week</label>\n      <select id=\"restaurantMeals\">\n        <option value=\"0\">0 (all home-cooked)</option>\n        <option value=\"2\">1-3</option>\n        <option value=\"5\">4-6</option>\n        <option value=\"8\">7-10</option>\n        <option value=\"14\">11+ (most meals out)</option>\n      </select>\n    </div>\n\n    <div class=\"input-group\">\n      <label for=\"cookingOil\">Primary Cooking Oil at Home</label>\n      <select id=\"cookingOil\">\n        <option value=\"seed\">Vegetable/Canola/Soybean Oil</option>\n        <option value=\"olive\">Olive Oil</option>\n        <option value=\"butter\">Butter/Ghee</option>\n        <option value=\"coconut\">Coconut Oil</option>\n        <option value=\"avocado\">Avocado Oil</option>\n        <option value=\"none\">Rarely cook with oil</option>\n      </select>\n    </div>\n\n    <div class=\"input-group\">\n      <label for=\"packagedFoods\">Packaged/Processed Food Servings per Day</label>\n      <select id=\"packagedFoods\">\n        <option value=\"0\">0 (whole foods only)</option>\n        <option value=\"1\">1-2</option>\n        <option value=\"3\">3-4</option>\n        <option value=\"5\">5+</option>\n      </select>\n    </div>\n\n    <div class=\"input-group\">\n      <label for=\"snackFreq\">Fried/Snack Food Frequency</label>\n      <select id=\"snackFreq\">\n        <option value=\"0\">Rarely/Never</option>\n        <option value=\"1\">1-2 times/week</option>\n        <option value=\"3\">3-5 times/week</option>\n        <option value=\"7\">Daily</option>\n      </select>\n    </div>\n\n    <div class=\"input-group\">\n      <label for=\"dressings\">Salad Dressing/Mayo/Sauce Usage</label>\n      <select id=\"dressings\">\n        <option value=\"0\">Rarely/Make my own</option>\n        <option value=\"1\">Occasionally (few times/week)</option>\n        <option value=\"2\">Daily</option>\n        <option value=\"3\">Multiple times daily</option>\n      </select>\n    </div>\n\n    <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Estimate Seed Oil Intake</button>\n\n    <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n      <div class=\"result-row\">\n        <div class=\"result-item\"><div class=\"result-label\">Est. Daily Seed Oil</div><div class=\"result-value\" id=\"dailyOil\">—</div></div>\n        <div class=\"result-item\"><div class=\"result-label\">Est. Daily Linoleic Acid</div><div class=\"result-value\" id=\"dailyLA\">—</div></div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-item\"><div class=\"result-label\">Annual Seed Oil</div><div class=\"result-value\" id=\"annualOil\">—</div></div>\n        <div class=\"result-item\"><div class=\"result-label\">Calories from Seed Oil</div><div class=\"result-value\" id=\"oilCalories\">—</div></div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-item\"><div class=\"result-label\">Omega-6 : Omega-3 Ratio (est.)</div><div class=\"result-value\" id=\"ratio\">—</div></div>\n        <div class=\"result-item\"><div class=\"result-label\">Intake Level</div><div class=\"result-value\" id=\"intakeLevel\">—</div></div>\n      </div>\n      <div class=\"result-tip\" id=\"resultTip\"></div>\n    </div>\n  </div>",
   "howItWorks": {
-    "intro": "This calculator estimates daily seed oil consumption based on dining habits, cooking choices, and packaged food intake.",
+    "intro": "Seed oil rarely shows up as a line item in how people describe their own diet — nobody says 'I had 40g of soybean oil today.' It shows up as a drive-through lunch, a bag of chips, a bottle of ranch. This calculator works backward from those everyday choices to a gram-level estimate, using published fat content for the food categories people actually eat from.",
     "rules": [
       "<strong>Restaurant meals:</strong> most restaurants cook with soybean or canola oil — estimated 2-4 tbsp seed oil per meal",
       "<strong>Cooking oil:</strong> home cooking with seed oils adds ~1-2 tbsp per meal; olive oil, butter, and coconut oil contain minimal linoleic acid",
@@ -23,32 +23,32 @@
       "<strong>Dressings and sauces:</strong> most commercial dressings are soybean oil-based — ~0.5-1 tbsp per serving",
       "<strong>Linoleic acid:</strong> the primary omega-6 fatty acid in seed oils, making up 50-60% of soybean and corn oil"
     ],
-    "outro": "The average American consumes roughly 40-80g of seed oil per day. Ancestral diets contained far less omega-6. Whether this matters for health is actively debated — consult your healthcare provider."
+    "outro": "This is an educational estimate built from category averages, not a lab measurement of your blood or your pantry. The underlying question — whether a high linoleic acid intake from seed oils is harmful, neutral, or even beneficial — is genuinely contested among nutrition researchers, not a settled fact; treat the result as a starting point for a conversation with a doctor or dietitian, not a diagnosis."
   },
   "faq": [
     {
-      "question": "What are seed oils?",
-      "answer": "Seed oils are vegetable oils extracted from seeds using industrial processing — including soybean oil, canola (rapeseed) oil, corn oil, sunflower oil, safflower oil, grapeseed oil, and cottonseed oil. They are high in omega-6 polyunsaturated fatty acids, particularly linoleic acid."
+      "question": "What exactly counts as a 'seed oil'?",
+      "answer": "Soybean, canola (rapeseed), corn, sunflower, safflower, cottonseed, and grapeseed oil — all pressed from seeds rather than fruit or nuts, and all high in omega-6 linoleic acid (roughly 20% for canola up to 65% for sunflower). Olive, avocado, and coconut oil, along with butter, ghee, tallow, and lard, are not seed oils and carry far less linoleic acid."
     },
     {
-      "question": "Why are people concerned about seed oils?",
-      "answer": "Critics point to the dramatic increase in seed oil consumption since the 1900s (from ~2% to ~20% of calories) and correlation with rising chronic disease. The concern centers on high omega-6 to omega-3 ratios potentially promoting inflammation. The science is still debated."
+      "question": "How does the calculator turn '4 restaurant meals a week' into a gram figure?",
+      "answer": "It applies a per-meal range built from typical commercial-kitchen oil use — about 28-56g (2-4 tbsp) of seed oil per restaurant meal — then scales that by how many such meals you log, and adds it to the separate totals from your home cooking oil, packaged food, fried/snack food, and dressing habits."
     },
     {
-      "question": "What is a healthy omega-6 to omega-3 ratio?",
-      "answer": "Ancestral diets had ratios of roughly 1:1 to 4:1 (omega-6 to omega-3). Modern Western diets are estimated at 15:1 to 20:1 or higher. Many health researchers suggest aiming for a ratio below 4:1, though optimal levels are debated."
+      "question": "Why does the omega-6:omega-3 ratio come out so high even for a 'normal' diet?",
+      "answer": "Because the ratio is linoleic acid divided by omega-3 intake, and most people's omega-3 intake stays flat around 1.5-2g/day regardless of diet. A day with 40g of linoleic acid from seed oils — easy to reach with one restaurant meal plus packaged snacks — produces a ratio near 20:1 to 25:1, versus the 1:1 to 4:1 estimated for diets before industrial seed oil processing existed."
     },
     {
-      "question": "How much seed oil does the average American consume?",
-      "answer": "USDA data shows Americans consume approximately 40-80 grams of added fats and oils per day, with soybean oil being the dominant source. This translates to roughly 3-6 tablespoons of seed oil daily, mostly from restaurant food and packaged products."
+      "question": "Is a high omega-6 intake actually bad for you?",
+      "answer": "This is genuinely unresolved in nutrition research, not a settled question this calculator takes a position on. Some researchers link high linoleic acid intake to inflammation markers; others point to clinical trials showing neutral or even favorable effects on cardiovascular risk. Treat the ratio as a data point to discuss with a doctor or dietitian, not a verdict."
     },
     {
-      "question": "What oils are NOT seed oils?",
-      "answer": "Non-seed oils include olive oil, coconut oil, avocado oil, butter, ghee, tallow, lard, and palm oil. These are either fruit oils, animal fats, or tropical oils and generally have different fatty acid profiles with less linoleic acid."
+      "question": "Which single habit usually moves the number the most?",
+      "answer": "For most people it's restaurant and takeout frequency, because commercial kitchens use seed oil in volume for frying and sautéing. The second-biggest lever is your home cooking oil — swapping canola or vegetable oil for olive or avocado oil removes linoleic acid from every single home-cooked meal, not just one category."
     },
     {
-      "question": "How can I reduce seed oil intake?",
-      "answer": "Cook at home with olive oil, butter, coconut oil, or avocado oil. Read labels on packaged foods. Ask restaurants what oil they cook with. Make your own salad dressings. Choose whole foods over processed ones. When eating out, opt for grilled over fried."
+      "question": "How accurate is the estimate compared to a lab test?",
+      "answer": "It's a planning estimate built from category averages, not a measurement of fat you actually absorbed — restaurants vary in how much oil they use, and 'packaged food' covers products with very different fat content. Use it to see direction and rough magnitude (is this week higher or lower than last month?) rather than an exact gram count."
     }
   ],
   "relatedTools": [
@@ -128,66 +128,67 @@
     ]
   },
   "category": "health-longevity",
-  "lastUpdated": "2026-03-10",
+  "lastUpdated": "2026-12-01",
   "howWeCalculate": {
-    "intro": "This seed oil intake calculator uses established formulas and industry-standard data to provide accurate estimates.",
+    "intro": "Each of your five answers maps to a seed-oil-per-occasion range pulled from food-industry fat content data, then the calculator multiplies occasions by grams and adds the categories together.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Restaurant and takeout meals are weighted at roughly 2-4 tbsp (28-56g) of seed oil per meal, since most chains and independent kitchens fry, sauté, and dress food with soybean or canola oil as their default — the number scales with how many such meals you log per week.",
+      "Your home cooking-oil choice adds its own daily contribution: selecting canola, soybean, or generic vegetable oil adds roughly 1-2 tbsp per meal cooked; choosing olive, avocado, coconut oil, or butter adds close to zero, since those carry far less linoleic acid.",
+      "Packaged and processed food servings add about 0.5-1 tbsp each, fried or snack foods add 1-3 tbsp per serving (chips and fries sit at the high end), and dressings, mayo, and sauces add roughly 0.5-1 tbsp per use — these are averaged from labeled fat content on common grocery products.",
+      "The five category totals are summed into a daily gram figure, multiplied by 365 for the annual projection, and converted to calories at 9 kcal per gram of fat.",
+      "Linoleic acid is then estimated as a percentage of total oil — about 54% for soybean oil, 20% for canola, 55-65% for corn and sunflower — using the oil type implied by your answers, and the omega-6:omega-3 ratio compares that linoleic acid figure against a typical US baseline omega-3 intake of roughly 1.5-2g/day, which is why the ratio skews high even at moderate seed oil intake."
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "Every input is a range, not a receipt, so the output is a plausible estimate of where your eating pattern lands — useful for seeing direction and magnitude, not a replacement for a dietary log or a blood test."
   },
   "whenToUse": {
-    "intro": "This seed oil intake calculator is designed for anyone who needs quick, reliable estimates without complex spreadsheets or professional consultations.",
+    "intro": "This tool is built for the moment someone decides to see whether their actual eating pattern matches their intention — whether that intention is 'cut back on seed oils' or just 'understand where they come from.'",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received from a professional",
-      "When teaching or learning about the concepts behind these calculations"
+      "Starting a diet change aimed at reducing linoleic acid or seed oil intake (common in ancestral-health, carnivore-adjacent, or anti-inflammatory diet approaches) and wanting a baseline before you start cutting.",
+      "Noticing you eat out often or rely on packaged snacks and wanting a rough sense of how much that adds up to over a month or year rather than per meal.",
+      "Comparing two realistic weeks — one mostly home-cooked with olive oil, one with several restaurant meals and packaged lunches — to see how much the pattern itself changes the number, independent of any single food.",
+      "Reviewing the ingredient list on something you eat often (a bottled dressing, a frozen meal) and wanting to place that one product's oil content in the context of your whole week.",
+      "Talking with a doctor or dietitian about inflammation, lipid panels, or an elimination diet and wanting a concrete number to bring to that conversation instead of a vague 'I eat out a lot.'"
     ]
   },
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Seed Oil Intake Calculator?",
-        "body": "The Seed Oil Intake Calculator is a free online tool designed for users who need quick, accurate calculations in the practical calculation space. By entering your restaurant/takeout meals per week, primary cooking oil at home, packaged/processed food servings per day, you get instant results including est. daily seed oil, est. daily linoleic acid, annual seed oil. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "What Counts as a Seed Oil, and Why It's Hard to Track by Eye",
+        "body": "Seed oil is the industry term for vegetable oils pressed from seeds rather than fruit — soybean, canola (rapeseed), corn, sunflower, safflower, cottonseed, and grapeseed oil are the main ones you'll run into. They became the default cooking fat in US restaurants and packaged food in the second half of the 20th century because they're cheap to produce at scale and have a neutral flavor, which is exactly why they're hard to track: nobody labels a plate of fries 'contains 3 tbsp soybean oil.' This calculator reconstructs an estimate from five everyday categories — restaurant meals, your home cooking oil, packaged food servings, fried or snack food frequency, and dressings or sauces — rather than asking you to read ingredient panels all day."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting est. daily seed oil right can make the difference between success and costly mistakes. In practical calculation, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by users worldwide, giving you confidence that your numbers are correct. Use it to get accurate results with precision and avoid common pitfalls that trip up beginners."
+        "title": "A Worked Day: How a Normal Tuesday Adds Up",
+        "body": "Take a specific, realistic day. Breakfast is eggs cooked in a tablespoon of canola oil at home — about 14g of oil, roughly 20% linoleic acid, so ≈2.8g. Lunch is a sandwich-shop meal: the mayo and the way the bread is toasted account for about 3 tbsp (42g) of soybean oil at the shop, which runs close to 54% linoleic acid, adding ≈22.7g. Mid-afternoon is a granola bar, about 0.5 tbsp (7g) of a canola/sunflower blend, ≈4.2g linoleic acid. Dinner is home-cooked with 1.5 tbsp (21g) of canola oil (≈4.2g linoleic acid) plus 2 tbsp of a bottled ranch dressing on the side salad, which behaves like roughly 1 tbsp (14g) of soybean oil at ≈7.6g linoleic acid. Add it up: 14 + 42 + 7 + 21 + 14 = 98g of oil for the day — about 7 tablespoons — carrying roughly 41.5g of linoleic acid and contributing about 882 calories (98g × 9 kcal/g) from oil alone. Swap the sandwich-shop lunch for a home-cooked one with olive oil and that day's total drops by more than half, which is the whole point of seeing the number broken out by category instead of as one opaque total."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your restaurant/takeout meals per week and need to find the right est. daily seed oil. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "Why the Omega-6:Omega-3 Ratio Shows Up in the Result",
+        "body": "Linoleic acid is an omega-6 fat. Most people's omega-3 intake (from fish, flax, or walnuts) sits around 1.5-2g a day regardless of how much seed oil they eat, so as linoleic acid climbs, the ratio between the two climbs with it — someone eating the Tuesday example above lands near a 20:1 to 25:1 omega-6:omega-3 ratio, versus the roughly 1:1 to 4:1 ratio estimated for pre-industrial diets. Whether that shift is metabolically harmful, irrelevant, or partially offset by other factors is an active, unresolved argument in nutrition science — this tool reports where your pattern sits on that spectrum, it doesn't take a side in the argument. This is an educational estimate, not medical advice; if you're managing a specific health condition, bring the number to a doctor or registered dietitian rather than acting on it alone."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Restaurant/Takeout Meals per Week",
-      "description": "Start by entering your restaurant/takeout meals per week — this is the primary input for the calculation."
+      "title": "Log Your Restaurant and Takeout Frequency",
+      "description": "Count meals you didn't cook yourself over a typical week — this category alone usually contributes the largest single share of seed oil, since most commercial kitchens default to soybean or canola oil."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: primary cooking oil at home, packaged/processed food servings per day, fried/snack food frequency, salad dressing/mayo/sauce usage. Each value refines the calculation for greater accuracy."
+      "title": "Identify Your Primary Home Cooking Oil",
+      "description": "Pick whichever oil or fat you reach for most often when cooking at home. This one choice has an outsized effect: swapping canola for olive or avocado oil removes most of the linoleic acid from every home-cooked meal."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Estimate Packaged Food, Fried Food, and Dressing Habits",
+      "description": "Fill in how many packaged/processed servings you eat per day, how often you eat fried or snack foods, and how often you use bottled dressings, mayo, or sauces — these three categories are where seed oil hides even in diets that look otherwise reasonable."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your est. daily seed oil, est. daily linoleic acid, annual seed oil. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Read the Daily, Annual, and Ratio Breakdown",
+      "description": "The result splits out daily and annual seed oil in grams, calories contributed, and an estimated omega-6:omega-3 ratio — use the category breakdown, not just the total, to see which single habit is driving your number."
     }
   ],
   "tips": [
-    "Double-check your restaurant/takeout meals per week before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both est. daily seed oil and est. daily linoleic acid — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to get accurate results.",
-    "If you're unsure about your salad dressing/mayo/sauce usage, start with a conservative estimate and adjust from there."
+    "If restaurant meals are your biggest category, the fastest single change is asking what oil a kitchen uses before you order, or picking grilled over fried — frying can run 1-3 tbsp of oil per serving versus a fraction of that for a grilled dish.",
+    "Switching your home cooking oil from canola or vegetable oil to olive or avocado oil removes linoleic acid from every home-cooked meal at once, which usually moves the total more than cutting any single packaged snack.",
+    "Bottled dressings and mayo are an easy category to underestimate — two tablespoons of a standard ranch or Italian dressing behaves like roughly a tablespoon of straight soybean oil.",
+    "Run the calculator twice — once for a typical week and once for your most seed-oil-heavy week (think: a week of travel or takeout) — to see the real range rather than a single snapshot.",
+    "The omega-6:omega-3 ratio moves in both directions: increasing fish, flax, or walnut intake lowers it even if your seed oil number stays the same, since the ratio depends on both sides of the fraction."
   ]
 }

@@ -14,31 +14,35 @@
   "jsonLdDescription": "Stock Market Drop 401k Calculator: See what today's market drop actually cost your retirement account. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Stock Market Drop 401k Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"balance401k\">401k/IRA Balance ($)</label>\n      <input type=\"number\" id=\"balance401k\" value=\"150000\" min=\"0\" step=\"5000\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"stockAllocation\">Stock Allocation (%)</label>\n      <input type=\"number\" id=\"stockAllocation\" value=\"80\" min=\"0\" max=\"100\" step=\"5\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"marketDrop\">Market Drop (%)</label>\n      <input type=\"number\" id=\"marketDrop\" value=\"3\" min=\"0.1\" max=\"50\" step=\"0.1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"yearsToRetirement\">Years to Retirement</label>\n      <input type=\"number\" id=\"yearsToRetirement\" value=\"25\" min=\"0\" max=\"45\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"monthlyContrib\">Monthly Contribution ($)</label>\n      <input type=\"number\" id=\"monthlyContrib\" value=\"500\" min=\"0\" step=\"50\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"avgReturn\">Expected Avg Return (%/yr)</label>\n      <input type=\"number\" id=\"avgReturn\" value=\"9\" min=\"4\" max=\"14\" step=\"0.5\" inputmode=\"decimal\">\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Today's Paper Loss</div>\n        <div class=\"result-value\" id=\"todayLoss\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Stock Portion Affected</div>\n        <div class=\"result-value\" id=\"actualExposure\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Historical Recovery Time</div>\n        <div class=\"result-value\" id=\"recoveryTime\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Impact at Retirement (if permanent)</div>\n        <div class=\"result-value\" id=\"futureImpact\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Projected Balance (with recovery)</div>\n        <div class=\"result-value\" id=\"withRecovery\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Perspective</div>\n        <div class=\"result-value\" id=\"perspective\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This stock market drop 401k calculator uses established formulas to provide accurate results.",
+    "intro": "A headline market drop and your actual 401k loss are two different numbers, and the gap between them is your stock allocation. If the S&P 500 falls 3% but only 80% of your balance sits in equities, your account did not fall 3% — it fell roughly 2.4%, because the bond or cash sleeve barely moved. This calculator applies your allocation to the headline drop, then layers on two further questions people usually skip: what that dollar amount is worth if you compound it forward to retirement assuming it's a permanent loss, and what it's worth if the market does what it has done after every past decline — recovers.",
     "rules": [
       "Today's Loss = 401k Balance x Stock Allocation % x Market Drop %",
       "Future Impact = Lost Amount x (1 + Avg Return)^Years (compounding the loss forward)",
       "Recovery times based on historical S&P 500 drawdown analysis",
       "Days of Contributions = Today's Loss / (Monthly Contribution / 22 workdays)"
     ],
-    "outro": "Results are estimates. Consult a professional for critical decisions."
+    "outro": "The \"permanent loss\" figure above is a worst-case bookend, not a forecast — it only happens if you sell at the bottom and never re-enter. The \"with recovery\" figure assumes markets behave the way they have in every prior cycle on record, which is also not guaranteed. Treat both as boundaries around a range, not as predictions. This tool is for education and planning intuition, not investment advice — for decisions about selling, rebalancing, or changing your contribution rate, talk to a fee-only fiduciary advisor who can see your whole financial picture."
   },
   "faq": [
     {
       "question": "Should I sell when the market drops?",
-      "answer": "Almost never. Historically, the S&P 500 has recovered from every decline. Selling locks in losses and means you miss the recovery. Studies show the best market days often follow the worst days — missing just the 10 best days over 20 years can cut returns by 50%."
+      "answer": "For money you won't touch for a decade or more, selling after a drop converts a paper loss into a real, locked-in one — you only lose money on paper until the day you sell. It also means re-entering later, and nobody reliably times that. Research on missed-day risk shows that skipping just the 10 strongest trading days over a 20-year stretch can roughly halve total returns, and several of those strongest days land within two weeks of the worst ones. The exception is money you need within the next 1-3 years; that should already be in cash or short bonds, not equities, regardless of what the market just did."
     },
     {
-      "question": "How long does the market take to recover?",
-      "answer": "Average recovery times: 5% drops recover in 1-2 months, 10% corrections in 4 months, 20% bear markets in 14 months, 30%+ crashes in 2-4 years. The S&P 500 has recovered from every historical decline, including the 2008 financial crisis and 2020 COVID crash."
+      "question": "How long does the market take to recover from a drop like this?",
+      "answer": "It scales with severity. Routine 5% pullbacks have typically faded within weeks. The 2008-2009 financial crisis took the S&P 500 down roughly 50-57% peak-to-trough and took about four years to reclaim its old high. The 2020 COVID crash was faster and sharper — around a 34% drop in five weeks, but a full recovery within about five months, because the policy response was immediate. 2022's bear market, closer to a 25% decline driven by rate hikes, took roughly two years to fully recover. There is no fixed timetable; duration depends on what caused the drop and how it resolves."
     },
     {
-      "question": "Should I buy more when the market drops?",
-      "answer": "If you have a long time horizon (10+ years), buying during drops has historically been rewarding. Dollar-cost averaging through drops means you buy more shares at lower prices. However, never invest money you need in the short term."
+      "question": "Does dollar-cost averaging actually help during a downturn?",
+      "answer": "Yes, mechanically: a fixed contribution buys more shares when prices are lower and fewer when prices are higher, which lowers your average cost basis over the cycle. It doesn't prevent the drop from hurting on the day it happens, and it works best for contributions still flowing in — money already invested doesn't get this benefit. The years right before retirement are different: sequence-of-returns risk means a large drop combined with withdrawals at the same time can permanently shrink a balance in a way the same drop wouldn't if you were still 20 years from retirement and only contributing."
     },
     {
-      "question": "How much can I lose in a 401k?",
-      "answer": "Your maximum loss depends on your asset allocation. A 100% stock portfolio could lose 30-50% in a severe crash. A 60/40 stock/bond mix typically limits losses to 15-25%. Diversification does not prevent losses but significantly reduces them."
+      "question": "Why does my 401k statement show a smaller drop than the news headline?",
+      "answer": "Because the headline index is 100% stocks and your account usually isn't. If your allocation is 80% equities and 20% bonds or stable value, a 3% equity-index decline shows up as roughly a 2.4% account decline, since the bond sleeve typically holds steady or even rises slightly when stocks fall. The gap between the headline number and your actual loss is exactly your stock allocation percentage — the lower it is, the smaller your paper loss, but also the smaller your long-run growth."
+    },
+    {
+      "question": "Is a market drop ever a reason to change my contribution rate?",
+      "answer": "A drop by itself usually isn't — if your allocation and timeline haven't changed, your plan hasn't changed either. It's a reasonable prompt to double-check that your allocation still matches your actual time horizon and risk tolerance, since people often don't rebalance until a decline forces the question. If you're within about five years of retirement, this is also a good moment to confirm you have a cash/bond buffer sized to cover a few years of withdrawals so you're not forced to sell equities during a downturn."
     }
   ],
   "relatedTools": [
@@ -46,16 +50,20 @@
     "jobs-report-rate-impact-calculator"
   ],
   "category": "finance",
-  "lastUpdated": "2026-03-12",
+  "lastUpdated": "2026-12-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Stock Market Drop 401k Calculator?",
-        "body": "The Stock Market Drop 401k Calculator helps you plan for a secure retirement by understanding exactly where you stand today. Instead of guessing or spending hours on manual calculations, get accurate results in seconds. Enter your details above and let the calculator do the work."
+        "title": "What a Market Drop Actually Costs Your 401k",
+        "body": "A 3% market drop does not mean your 401k fell 3%. It means the stock portion of your 401k fell 3% — and most people don't hold 100% stocks. Take a $150,000 balance with an 80% stock allocation. A 3% drop in the S&P 500 only touches the $120,000 sitting in equities (150,000 × 0.80), producing a paper loss of $120,000 × 0.03 = $3,600, not $4,500. That's the first thing this calculator corrects: the headline percentage from the news and your actual account impact are rarely the same number, and the difference is exactly your stock allocation."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Market conditions affect your financial security in ways that are hard to quantify without running the actual numbers. This calculator helps you see concrete outcomes based on different scenarios so you can make decisions based on data rather than anxiety or optimism."
+        "title": "Paper Loss vs. Permanent Loss",
+        "body": "That $3,600 only becomes a real loss if you sell while the market is down. Leave it alone, and the question becomes how long until the balance gets back to where it started. In the $150,000 example, the account now sits at $146,400. To return to $150,000, that remaining balance needs to gain back $3,600 ÷ $146,400 ≈ 2.46% — a single decent month in a typical year, not a multi-year recovery. Compare that to compounding the loss forward: if $3,600 had instead stayed invested and grown at a 9% average annual return for 25 years, it would be worth roughly $3,600 × 1.09^25 ≈ $31,000 at retirement. That permanent-impact figure is what's actually at stake if the money is pulled out and never re-invested — not the one-day drop itself."
+      },
+      {
+        "title": "Why Contributions Change the Math",
+        "body": "If you're still contributing — say $500 a month — a drop also means your next several contributions buy shares at a discount. A $500 contribution that would have bought shares at the pre-drop price now buys roughly 3% more shares at the post-drop price. Over a 25-year horizon with regular contributions, buying slightly more on the way down is a structural advantage of dollar-cost averaging, not a reason to stop contributing. The math only works against you if you convert the paper loss into a real one by selling, or if the drop lands in the handful of years right before you need to start withdrawing, when there's less runway left to recover."
       }
     ]
   }

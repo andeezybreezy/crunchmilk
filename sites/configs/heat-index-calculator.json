@@ -84,25 +84,25 @@
   "howItWorks": "<div class=\"calc-card\">\n  <h2>How the Heat Index Is Calculated</h2>\n  <p style=\"margin-bottom:12px\">This calculator uses the Rothfusz regression equation, the official NWS formula for computing the heat index.</p>\n  <div style=\"background:#fee2e2;border:2px solid #fecaca;border-radius:8px;padding:16px;text-align:center;margin-bottom:16px\">\n    <span style=\"font-size:1rem;font-weight:700;color:var(--primary)\">HI = -42.379 + 2.04901523T + 10.14333127R - 0.22475541TR - ...</span>\n  </div>\n  <ul style=\"margin-left:20px;margin-bottom:12px;line-height:2\">\n    <li>Uses temperature (°F) and relative humidity (%)</li>\n    <li>Valid for temperatures ≥ 80°F</li>\n    <li>Includes adjustments for low humidity with high temps and high humidity with moderate temps</li>\n    <li>Assumes shade and light wind — add up to 15°F for full sun exposure</li>\n  </ul>\n  <p style=\"margin-top:12px\"><strong>Danger Levels:</strong> Caution (80-90°F), Extreme Caution (90-103°F), Danger (103-124°F), Extreme Danger (125°F+)</p>\n</div>",
   "faqHTML": "<div class=\"faq-section\">\n  <h2>Frequently Asked Questions</h2>\n  <div class=\"faq-item\">\n    <h3>What is the heat index?</h3>\n    <p>The heat index combines air temperature and relative humidity to determine what the temperature \"feels like\" to the human body. High humidity reduces the body's ability to cool through sweat evaporation.</p>\n  </div>\n  <div class=\"faq-item\">\n    <h3>How is heat index calculated?</h3>\n    <p>The NWS uses the Rothfusz regression equation, a 9-term polynomial formula using temperature and humidity, with adjustment factors applied at extremes. It is valid for temperatures at or above 80°F.</p>\n  </div>\n  <div class=\"faq-item\">\n    <h3>What heat index is dangerous?</h3>\n    <p>Caution at 80-90°F (fatigue possible). Extreme Caution at 90-103°F (heat cramps/exhaustion possible). Danger at 103-124°F (heat exhaustion likely). Extreme Danger above 125°F (heatstroke imminent).</p>\n  </div>\n  <div class=\"faq-item\">\n    <h3>What is the highest heat index ever recorded?</h3>\n    <p>Heat indices exceeding 170°F have been calculated in the Persian Gulf region. In the US, values above 130°F have occurred in the desert Southwest during extreme heat events.</p>\n  </div>\n  <div class=\"faq-item\">\n    <h3>Why does humidity make it feel hotter?</h3>\n    <p>Your body cools by sweating. When humidity is high, sweat cannot evaporate efficiently, trapping heat. At 90°F with 40% humidity the heat index is 88°F, but at 90% humidity it jumps to 109°F.</p>\n  </div>\n  <div class=\"faq-item\">\n    <h3>Is heat index calculated in the shade or sun?</h3>\n    <p>The official heat index assumes shade with light wind. Direct sun can add up to 15°F to the perceived temperature. Physical activity further increases heat stress risk beyond what the index shows.</p>\n  </div>\n</div>",
   "category": "weather",
-  "lastUpdated": "2026-03-10",
+  "lastUpdated": "2026-12-01",
   "howWeCalculate": {
-    "intro": "This heat index calculator uses established formulas and industry-standard data to provide accurate estimates.",
+    "intro": "Press Calculate and the tool runs the exact National Weather Service Rothfusz polynomial — not a simplified lookup table — against your two inputs.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Your air temperature and relative humidity are fed into the nine coefficient terms of the Rothfusz regression, the same multi-variable polynomial the NWS runs for every official heat advisory.",
+      "Below roughly 80°F or above about 112°F, and at humidity extremes, the NWS correction terms are applied so the curve doesn't produce unrealistic values outside the range Steadman's original physiological model was fit to.",
+      "The result is rounded to the nearest degree Fahrenheit and matched against the four NWS danger bands to label your risk level.",
+      "Everything runs client-side in your browser the instant you click — none of your inputs are transmitted anywhere."
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "This is the official NWS formula, but it assumes a person in the shade with a light breeze. It is not a substitute for a heat advisory or a WBGT-based monitoring program in safety-critical outdoor work."
   },
   "whenToUse": {
-    "intro": "This heat index calculator is designed for anyone who needs quick, reliable estimates without complex spreadsheets or professional consultations.",
+    "intro": "Reach for this specifically when you need the regulatory or safety-threshold number, not just a general sense that it's hot out.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received from a professional",
-      "When teaching or learning about the concepts behind these calculations"
+      "Checking a job site or shift against an OSHA-style heat action level before deciding whether to add water breaks, shade, or a buddy system.",
+      "Comparing two different climates or travel dates — a dry 108°F desert afternoon against a humid 93°F coastal one — to see which is actually more dangerous.",
+      "Deciding, as a coach or athletic trainer, whether practice needs to move indoors, shorten, or add mandatory hydration breaks.",
+      "Sanity-checking a weather app's proprietary 'feels like' number against the official, published NWS methodology.",
+      "Explaining to someone why 95°F in a humid region is riskier than 105°F in a dry one — the index gives you the number to back the claim up."
     ]
   },
   "relatedTools": [
@@ -114,64 +114,68 @@
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Heat Index Calculator?",
-        "body": "The Heat Index Calculator is a free online tool designed for users who need quick, accurate calculations in the practical calculation space. By entering your air temperature, relative humidity, you get instant results including heat index, danger level, health risks. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "The Steadman Model Behind the Number",
+        "body": "In 1979, biometeorologist R.G. Steadman published a full physiological model of how a 5'7\", 147 lb adult loses heat while walking outdoors in the shade — accounting for sweat rate, skin wetness, clothing, and wind near 6 mph. It was too computationally heavy to run for every forecast point every hour, so in 1990 NWS meteorologist Lans Rothfusz fit a nine-term polynomial regression to Steadman's model output. That regression — not the original physiology — is the formula behind this calculator, and behind every official 'feels like' number you see on a heat advisory. Separate correction terms kick in below about 80°F or above roughly 112°F, and at humidity extremes, so the curve doesn't wander outside the range Steadman's model was actually built on."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting heat index right can make the difference between success and costly mistakes. In practical calculation, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by users worldwide, giving you confidence that your numbers are correct. Use it to get accurate results with precision and avoid common pitfalls that trip up beginners."
+        "title": "Worked Example: A 31-Degree Swing With the Thermometer Standing Still",
+        "body": "Hold air temperature fixed at 95°F and change only the humidity. At 40% relative humidity, the Rothfusz regression returns a heat index of 93°F — the low edge of the Extreme Caution band. Push the humidity to 90% at that same 95°F and the heat index jumps to 124°F, right at the top of the Danger band, where heat exhaustion is likely and heatstroke becomes possible with continued exertion. That's a 31-degree change in how dangerous the air feels, with the thermometer never moving. It's why a humid 93°F day on the Gulf Coast can be riskier than a dry 108°F day in Phoenix, and why relying on air temperature alone to judge heat risk misses the variable that often matters more."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your air temperature and need to find the right heat index. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "Why This Number Drives Real Decisions, Not Just Forecasts",
+        "body": "Heat index isn't only a weather-app curiosity — it's a trigger regulators and safety staff are built to act on. OSHA's proposed Heat Injury and Illness Prevention standard uses a heat-index (or WBGT) action level of 80°F to require water, shade, and acclimatization planning, and a 90°F 'high heat' tier that adds mandatory rest breaks and buddy monitoring for heat-illness symptoms. State high school athletic associations run similar threshold tables to decide whether outdoor practice proceeds, gets modified with extra breaks, or moves indoors. When you read this calculator's output, you're reading the same number a safety manager or athletic trainer is required to check against a written policy before a shift or practice starts."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Air Temperature (°F)",
-      "description": "Type or select your air temperature in the field provided. Use the most accurate value available for best results."
+      "title": "Enter the Air Temperature",
+      "description": "Use the current dry-bulb reading from a thermometer or forecast — the Rothfusz formula is built for temperatures of 80°F and up."
     },
     {
-      "title": "Enter Your Relative Humidity (%)",
-      "description": "Type or select your relative humidity in the field provided. Use the most accurate value available for best results."
+      "title": "Enter the Relative Humidity",
+      "description": "Pull this from the same forecast or a hygrometer. This is the input that does the most damage once temperatures climb past 90°F."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Click Calculate Heat Index",
+      "description": "The polynomial runs instantly and returns your feels-like temperature plus its NWS danger band."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your heat index, danger level, health risks. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Match the Result to an Action",
+      "description": "Use the danger level and health-risk note to decide on water breaks, rescheduling, or whether conditions are simply uncomfortable rather than hazardous."
     }
   ],
   "tips": [
-    "Double-check your air temperature before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both heat index and danger level — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to get accurate results.",
-    "If you're unsure about your relative humidity, start with a conservative estimate and adjust from there."
+    "A 10-point jump in relative humidity at temperatures above 90°F typically raises the heat index 3-5°F — humidity swings matter more as the air gets hotter, not less.",
+    "If you work or train outdoors regularly, log the heat index at the same time each day for a week; afternoon humidity often drops even as temperature peaks, shifting the real risk window earlier than people assume.",
+    "Treat any output above 103°F as a Danger-band reading regardless of how it feels standing in air conditioning first — heat illness onset doesn't wait for subjective discomfort.",
+    "Cross-check against a WBGT reading if one is available for your worksite; WBGT additionally accounts for solar radiation and wind, and regulators increasingly prefer it for outdoor labor standards.",
+    "Re-run the numbers for both midday and late-afternoon humidity — in many regions humidity peaks well after the temperature does, so the worst heat index reading of the day isn't always at the hottest hour."
   ],
   "faq": [
     {
-      "question": "Is the Heat Index Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "How is this different from the 'feels like' temperature on my weather app?",
+      "answer": "Many apps blend heat index and wind chill into a single proprietary 'feels like' figure without disclosing the exact formula, and results can vary by a few degrees between vendors. This calculator runs the published NWS Rothfusz polynomial exactly, so its output matches the number behind an official heat advisory, not an app's internal estimate."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard practical calculation formulas trusted by users. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "What's the difference between heat index and WBGT?",
+      "answer": "Heat index uses only air temperature and relative humidity, assuming shade and light wind. Wet Bulb Globe Temperature (WBGT) adds direct instrument readings for solar radiation and wind speed, which is why OSHA and many athletic-safety programs are shifting toward WBGT for outdoor work and sports — it captures sun exposure that heat index simply assumes away."
     },
     {
-      "question": "What air temperature should I enter?",
-      "answer": "Enter the most accurate air temperature value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "What heat index level triggers workplace heat safety rules?",
+      "answer": "OSHA's proposed Heat Injury and Illness Prevention standard sets an initial action level around 80°F heat index, requiring water, shade, and new-worker acclimatization plans, and a 'high heat' trigger near 90°F that adds mandatory rest breaks and buddy monitoring for symptoms of heat illness."
     },
     {
-      "question": "Can I use this calculator on my phone?",
-      "answer": "Yes, the Heat Index Calculator is fully responsive and works on any device — phone, tablet, or desktop. No app download needed."
+      "question": "Why can a cooler, humid day be more dangerous than a hotter, dry day?",
+      "answer": "At 95°F, the heat index is 93°F with 40% humidity but 124°F with 90% humidity — a 31-degree swing from humidity alone. A dry 108°F afternoon in Phoenix can produce a lower heat index than a humid 93°F afternoon on the Gulf Coast, because dry air lets sweat evaporate and actually cool you."
     },
     {
-      "question": "What does heat index mean in my results?",
-      "answer": "The heat index value represents the primary output of the calculation based on your inputs. Use it as a baseline figure for your practical calculation planning and decision-making."
+      "question": "Does age, health, or medication change what heat index is dangerous for me?",
+      "answer": "Yes. Children and adults over 65 regulate heat less efficiently, and diuretics, antihistamines, and beta-blockers can all impair sweating or circulation. Anyone in those groups should treat the Extreme Caution band as their personal Danger threshold rather than waiting for the standard bands to apply."
+    },
+    {
+      "question": "How was the heat index formula originally developed?",
+      "answer": "R.G. Steadman built a detailed physiological heat-exchange model in 1979. In 1990, NWS meteorologist Lans Rothfusz fit a nine-term polynomial regression to that model's output so it could run instantly for every forecast point — that regression is the formula this calculator uses today."
     }
   ]
 }

@@ -14,7 +14,7 @@
   "jsonLdDescription": "Daily Mood Tracker Score Calculator: Track and score your daily mood patterns. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Daily Mood Tracker Score Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"overallMood\">Overall Mood (1-10)</label>\n      <input type=\"number\" id=\"overallMood\" value=\"undefined\" min=\"1\" max=\"10\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"anxiety\">Anxiety Level (1-10)</label>\n      <input type=\"number\" id=\"anxiety\" value=\"undefined\" min=\"1\" max=\"10\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"energy\">Energy Level (1-10)</label>\n      <input type=\"number\" id=\"energy\" value=\"undefined\" min=\"1\" max=\"10\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"sleepQuality\">Sleep Quality (1-10)</label>\n      <input type=\"number\" id=\"sleepQuality\" value=\"undefined\" min=\"1\" max=\"10\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n    <div class=\"input-group\">\n      <label for=\"socialConnection\">Social Connection (1-10)</label>\n      <input type=\"number\" id=\"socialConnection\" value=\"undefined\" min=\"1\" max=\"10\" step=\"1\" inputmode=\"decimal\">\n    </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Wellness Score</div>\n        <div class=\"result-value\" id=\"score\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Assessment</div>\n        <div class=\"result-value\" id=\"assessment\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This daily mood tracker score calculator uses established formulas to provide accurate results.",
+    "intro": "Five inputs, one composite: overall mood, anxiety, energy, sleep quality, and social connection each get a 1–10 rating, anxiety gets flipped so a calmer day scores higher, and the five numbers are averaged onto a 0–100 scale.",
     "rules": [
       {
         "name": "Wellness Score",
@@ -22,92 +22,92 @@
         "explanation": "Five-factor composite with anxiety inverted (lower is better)."
       }
     ],
-    "outro": "Results are estimates based on standard formulas. Verify with current local data for your specific situation."
+    "outro": "A single day's number is just one data point. Its real value shows up once you have five or more days to compare against each other."
   },
   "faq": [
     {
-      "question": "Why track mood daily?",
-      "answer": "Tracking reveals patterns, triggers, and trends that help you manage mental health proactively."
+      "question": "Why track mood daily instead of just remembering how I felt?",
+      "answer": "Memory for mood is unreliable — people anchor heavily on how they feel right now and reinterpret the rest of the week to match it. A bad Tuesday retroactively makes Monday feel worse than it was rated at the time. A short daily number written down in the moment sidesteps that rewrite. Over two to three weeks the numbers reveal whether a slump is a single bad day or a four-day stretch tied to something specific — a change in sleep, a work deadline, or a string of skipped workouts."
     },
     {
-      "question": "What affects mood most?",
-      "answer": "Sleep, exercise, social connection, and stress are the biggest controllable mood factors."
+      "question": "What's a meaningful change in score versus normal noise?",
+      "answer": "Day-to-day swings of 10–15 points on this 0–100 scale are typical even in a stable week — a poor night's sleep or one stressful meeting easily moves the number that much. What's worth paying attention to is the 7-day rolling average drifting by more than about 15 points over 10+ days, or any single factor (sleep, social connection) staying low for 5 or more consecutive days. That pattern, not any one day, is the signal."
     },
     {
-      "question": "Is the Daily Mood Tracker Score Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "Which factor usually moves the score the most?",
+      "answer": "In most people's logs, sleep quality and social connection show the strongest correlation with the next day's overall mood and energy ratings — more so than anxiety on its own. If your weekly average keeps dropping, check sleep quality and social connection first before assuming the cause is something bigger."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard mental health and wellness formulas trusted by individuals seeking balance. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "Is a low score a sign I need professional help?",
+      "answer": "One low day usually isn't. A pattern of low scores — especially a stretch where overall mood or energy stays near the bottom of the scale for two weeks or more, or where you notice persistent hopelessness, loss of interest in things you normally enjoy, or thoughts of self-harm — is worth bringing to a doctor or therapist, or a crisis line if things feel urgent. This tool tracks patterns; it doesn't diagnose anything, and it isn't a substitute for talking to a professional who knows your full history."
     },
     {
-      "question": "What overall mood should I enter?",
-      "answer": "Enter the most accurate overall mood value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "Should I log at the same time every day?",
+      "answer": "Yes, roughly — mood genuinely varies by time of day (many people dip in the afternoon and rebound in the evening), so logging at 9am one day and 9pm the next adds noise that has nothing to do with real change. Picking one anchor time, like right before bed, keeps the week-to-week comparison honest."
     }
   ],
   "relatedTools": [],
   "howWeCalculate": {
-    "intro": "This daily mood tracker score calculator uses established formulas and current data to provide accurate estimates.",
+    "intro": "The composite deliberately weights all five inputs equally and inverts anxiety so that every factor points the same direction — higher is always better on the final scale.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Each of the five sliders (mood, anxiety, energy, sleep quality, social connection) is read as a 1–10 integer.",
+      "Anxiety is inverted with 11 − Anxiety, so a reported anxiety of 2 contributes 9 points toward wellness, while a reported anxiety of 9 contributes only 2.",
+      "The five adjusted values are summed, giving a range of 5 (all factors at their worst) to 50 (all factors at their best).",
+      "That sum is divided by 50 and multiplied by 100, rescaling the 5–50 range onto a 0–100 wellness score for easier comparison day to day."
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "This is a self-reflection scoring method, not a clinical mental health assessment. It doesn't replace screening tools like the PHQ-9 or GAD-7 that a clinician would use, and it can't account for context a human conversation would catch."
   },
   "whenToUse": {
-    "intro": "This daily mood tracker score calculator is designed for anyone who needs quick, reliable estimates.",
+    "intro": "This is built for ongoing self-monitoring, not a one-time check — the number means the most once you have a run of entries to compare.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received",
-      "When teaching or learning about the concepts behind these calculations"
+      "Starting a new habit (exercise, a sleep schedule change, cutting caffeine) and wanting to see, in numbers, whether it's actually correlated with better days 2–3 weeks in.",
+      "Noticing you've felt 'off' lately but can't pin down why — a week of five-factor scores often points to the one input (usually sleep or social connection) that's lagging.",
+      "Working with a therapist or doctor who's asked you to track mood between sessions — a simple numeric log is easier to review together than trying to recall two weeks from memory.",
+      "Checking whether a seasonal pattern is real (many people do see energy and mood dip in darker winter months) rather than assumed.",
+      "Separating a single rough day from a genuine multi-week trend before deciding whether to make a bigger change."
     ]
   },
   "category": "mental-health",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2026-12-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Daily Mood Tracker Score Calculator?",
-        "body": "The Daily Mood Tracker Score Calculator is a free online tool designed for individuals seeking balance who need quick, accurate calculations in the mental health and wellness space. By entering your overall mood, anxiety level, energy level, you get instant results including wellness score, assessment. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "What the Daily Mood Score Actually Measures",
+        "body": "This calculator turns five self-rated numbers — overall mood, anxiety, energy, sleep quality, and social connection, each on a 1–10 scale — into one wellness score from 0 to 100. It isn't measuring your mood with any instrument; it's giving a consistent, repeatable way to turn a subjective daily check-in into a number you can compare against yesterday's number, last week's average, or last month's. The value isn't in any single day's score. A score of 62 on a Tuesday tells you almost nothing in isolation. A score of 62 after two weeks averaging 78 tells you something changed, and the five sub-scores tell you where to look first."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting wellness score right can make the difference between success and costly mistakes. In mental health and wellness, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by individuals seeking balance worldwide, giving you confidence that your numbers are correct. Use it to support your mental well-being with precision and avoid common pitfalls that trip up beginners."
+        "title": "Worked Example: Reading a Week of Scores",
+        "body": "Say a week of entries looks like this — Mon: mood 7, anxiety 4, energy 6, sleep 7, social 6 → (7 + 7 + 6 + 7 + 6)/50×100 = 66. Tue: mood 6, anxiety 5, energy 5, sleep 5, social 6 → (6+6+5+5+6)/50×100 = 56. Wed: mood 5, anxiety 6, energy 4, sleep 4, social 5 → (5+5+4+4+5)/50×100 = 46. Thu: mood 5, anxiety 7, energy 4, sleep 3, social 4 → (5+4+4+3+4)/50×100 = 40. Fri: mood 6, anxiety 6, energy 5, sleep 5, social 7 → (6+5+5+5+7)/50×100 = 56. The run from 66 down to 40 by Thursday, with sleep quality dropping from 7 to 3 across the same stretch, is the actual finding — the overall score declining is just the headline. Sleep is very likely the driver here, not anxiety or social connection, which stayed relatively steady until Friday's partial recovery coincided with sleep still being the lowest input. That's a pattern worth testing by deliberately protecting sleep for the next week and checking whether the score recovers."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your overall mood and need to find the right wellness score. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "What This Tool Is Not",
+        "body": "This is a self-reflection instrument, built the way a basic habit-tracking app would build one — not a diagnostic screening tool and not a replacement for talking to a licensed therapist, psychiatrist, or doctor. If your scores show a sustained low stretch (two weeks or more trending down, or persistent low scores on overall mood and energy specifically), or if you're having thoughts of self-harm, treat that as a reason to reach out to a mental health professional or a crisis line, not as a reason to keep adjusting the inputs and recalculating. The number is a prompt to pay attention, not a verdict."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Overall Mood (1-10)",
-      "description": "Start by entering your overall mood — this is the primary input for the calculation."
+      "title": "Rate Your Overall Mood (1–10)",
+      "description": "Give a gut-level number for how the day felt overall, not an average of the other four factors — this is meant to be your own holistic read, separate from the specific inputs below."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: anxiety level, energy level, sleep quality, social connection. Each value refines the calculation for greater accuracy."
+      "title": "Rate Anxiety, Energy, Sleep Quality, and Social Connection (1–10 each)",
+      "description": "Anxiety: 1 is calm, 10 is highly anxious (the calculator flips this automatically). Energy, sleep quality, and social connection: 1 is the worst day you can imagine on that dimension, 10 is the best."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Calculate and Read the Wellness Score",
+      "description": "The 0–100 score appears instantly. On its own it's a snapshot; its value comes from logging daily and watching the number — and the five inputs behind it — move over a week or two."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your wellness score, assessment. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Compare Across Days, Not Just Within One",
+      "description": "Keep a running note (even a simple list) of each day's five inputs and the resulting score. When the score drops, check which single factor moved the most — that's usually the lead to follow."
     }
   ],
   "tips": [
-    "Double-check your overall mood before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both wellness score and assessment — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to support your mental well-being.",
-    "If you're unsure about your social connection, start with a conservative estimate and adjust from there."
+    "Log at roughly the same time each day — mood has a real time-of-day rhythm, so comparing a morning entry to an evening entry mixes two different signals.",
+    "Rate overall mood independently of the other four numbers; resist the urge to average them in your head first, since that defeats the point of having a separate holistic rating to cross-check against.",
+    "Watch the 7-day rolling average rather than any single day — a 10–15 point daily swing is normal, but a sustained drift of 15+ points over 10 days is worth investigating.",
+    "When the score drops, scan sleep quality and social connection first; in most logs those two move with overall mood and energy more consistently than anxiety does on its own.",
+    "If low scores persist for two weeks or longer, or you notice thoughts of self-harm, treat that as a cue to talk to a professional — this tool flags patterns, it doesn't evaluate them clinically."
   ]
 }
