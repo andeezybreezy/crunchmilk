@@ -14,77 +14,97 @@
   "jsonLdDescription": "Diesel Fuel Cost Per Mile Calculator: Calculate your diesel fuel cost per mile for trucks, fleets, and commercial vehicles. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Diesel Fuel Cost Per Mile Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"dieselPrice\">Diesel Price ($/gal)</label>\n      <input type=\"number\" id=\"dieselPrice\" value=\"4.1\" min=\"2\" max=\"8\" step=\"0.05\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"mpg\">Vehicle MPG</label>\n      <input type=\"number\" id=\"mpg\" value=\"6.5\" min=\"3\" max=\"30\" step=\"0.5\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"dailyMiles\">Daily Miles</label>\n      <input type=\"number\" id=\"dailyMiles\" value=\"500\" min=\"50\" max=\"1000\" step=\"50\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"daysPerWeek\">Days Per Week</label>\n      <input type=\"number\" id=\"daysPerWeek\" value=\"5\" min=\"1\" max=\"7\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Cost Per Mile</div>\n        <div class=\"result-value\" id=\"costPerMile\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Daily Fuel Cost</div>\n        <div class=\"result-value\" id=\"dailyCost\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Weekly Fuel Cost</div>\n        <div class=\"result-value\" id=\"weeklyCost\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Monthly Fuel Cost</div>\n        <div class=\"result-value\" id=\"monthlyCost\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Annual Fuel Cost</div>\n        <div class=\"result-value\" id=\"annualCost\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This diesel fuel cost per mile calculator uses established formulas to provide accurate results.",
+    "intro": "This tool reduces trucking fuel economics to a single division: diesel price ÷ miles per gallon. There's no depreciation schedule, no insurance premium, no maintenance reserve in the math — just the fuel line, because fuel is the cost line that moves the fastest and the one a dispatcher needs an answer on before reacting to a price swing or comparing two trucks on the same lane.",
     "rules": [
-      "Cost per mile = diesel price / MPG",
-      "Daily cost = cost per mile × daily miles"
+      "Cost per mile = diesel price ÷ vehicle MPG — the complete fuel-only calculation. It deliberately leaves out depreciation, insurance, maintenance, tires, tolls, and driver pay.",
+      "Daily fuel cost = cost per mile × daily miles, then weekly fuel cost = daily fuel cost × days run per week — the multiplication chain that turns a $/mile figure into an actual budget line."
     ],
-    "outro": "Results are estimates. Consult a professional for critical decisions."
+    "outro": "Because cost per mile scales linearly with diesel price, there's no reason to treat these numbers as fixed. Re-run the calculator every time the price on your fuel card or at the rack moves by a dime or more — the effect on your per-mile cost is proportional and immediate, and you don't need a spreadsheet to see it."
+  },
+  "howWeCalculate": {
+    "intro": "The math here is two divisions and two multiplications, run in this order:",
+    "steps": [
+      "Divide diesel price ($/gal) by vehicle MPG to get cost per mile — for example, $3.85 ÷ 6.5 MPG = $0.592 per mile.",
+      "Multiply cost per mile by daily miles to get the fuel spend for that truck or route on a single day.",
+      "Multiply the daily fuel cost by days run per week to get a weekly fuel budget you can check against a rate confirmation or a fuel surcharge schedule.",
+      "Every figure recalculates instantly in the browser, so swapping in a different MPG or a new pump price updates the weekly total immediately — useful when you're comparing two trucks or two diesel prices back to back."
+    ],
+    "disclaimer": "These are fuel-only figures. They exclude maintenance, tires, insurance, depreciation, tolls, and driver pay. If you need a true per-mile ownership cost that folds those categories in, use a full vehicle cost-per-mile calculator instead — this tool is built for fast fuel comparisons, not total cost of ownership."
+  },
+  "whenToUse": {
+    "intro": "This is a fuel-only comparison tool, not an ownership-cost model — reach for it in situations like these:",
+    "scenarios": [
+      "Comparing two trucks with different MPG ratings to see which is cheaper to run on the same route at today's diesel price.",
+      "Checking whether a fuel surcharge on a freight contract still reflects the current diesel price before you accept or renegotiate a rate.",
+      "Estimating the weekly diesel budget for a new route before dispatching a driver, using the route's expected daily mileage and days run.",
+      "Re-pricing a lane after diesel jumps or drops $0.20-$0.30 a gallon, without rebuilding a full operating-cost model.",
+      "Sanity-checking a driver's, owner-operator's, or broker's claimed fuel cost per mile against your own truck's MPG and local pump price."
+    ]
   },
   "faq": [
     {
-      "question": "What's the average MPG for a semi truck?",
-      "answer": "A loaded Class 8 semi truck averages 5.5-6.5 MPG. Empty trucks can achieve 7-8 MPG. Newer aerodynamic models may reach 8-10 MPG."
+      "question": "Why does this tool only look at fuel, when trucks have plenty of other costs?",
+      "answer": "Because fuel is the cost that changes week to week, and the one you need an answer on fastest. Depreciation, insurance, and maintenance move slowly and get baked into your base rate or monthly budget; diesel price moves daily and swings enough to change a lane's profitability on its own. If you need a full per-mile figure that folds in depreciation, insurance, maintenance, and registration alongside fuel, use a total-cost-of-ownership calculator — this one is built to answer the fuel question in isolation, fast."
     },
     {
-      "question": "How does diesel price affect shipping costs?",
-      "answer": "Fuel is typically 30-40% of trucking operating costs. A $1/gallon increase in diesel adds roughly $0.15 per mile, or about $70-80 per day for a long-haul trucker."
+      "question": "What MPG should I actually use for a loaded tractor-trailer?",
+      "answer": "Use the trailing average from your own fuel purchases and odometer, not a spec sheet. A loaded Class 8 semi commonly runs 6-8 MPG; the same tractor running empty can clear 8 MPG or more. Aerodynamic trailers, lower highway speeds, and flatter routes push the number up; mountain grades, high idle time, and older engines push it down. A lighter box truck or cargo van will often run meaningfully higher than either."
     },
     {
-      "question": "Is the Diesel Fuel Cost Per Mile Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "How much does a $0.50/gallon diesel price swing actually change cost per mile?",
+      "answer": "At 6.5 MPG, a $0.50/gallon move changes cost per mile by $0.50 ÷ 6.5 ≈ $0.077. That looks small until you scale it: on a truck running 450 miles a day, 5 days a week, that's roughly $173 a week, or about $9,000 a year, from one price movement alone. That's why cost per mile, not the raw price at the pump, is the number worth tracking."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard geopolitics and energy markets formulas trusted by analysts and informed citizens. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "Why do fuel surcharges on freight contracts use a number like this instead of a full operating-cost rate?",
+      "answer": "Because a surcharge exists to track the one input that's genuinely volatile. Diesel price ÷ MPG isolates that volatility from the rest of the rate, which carriers and brokers expect to stay relatively stable. Indexing the surcharge to a fuel-only cost-per-mile figure lets both sides reprice the volatile piece without renegotiating the whole contract every time diesel moves."
     },
     {
-      "question": "What diesel price should I enter?",
-      "answer": "Enter the most accurate diesel price value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "Does idling and stop-and-go driving change what MPG I should enter?",
+      "answer": "Yes — and it's already baked into your real-world average if you calculate MPG from actual fuel purchases and miles driven rather than a manufacturer figure. Heavy idle time, city delivery stops, and congested routes can pull a truck's effective MPG down a full point or more compared to steady highway running. Recalculate your trailing MPG every few weeks from fuel card data so the number you enter here reflects how the truck is actually being run, not how it runs on a clear highway."
     }
   ],
   "relatedTools": [],
   "category": "geopolitical-energy",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Diesel Fuel Cost Per Mile Calculator?",
-        "body": "The Diesel Fuel Cost Per Mile Calculator is a free online tool designed for analysts and informed citizens who need quick, accurate calculations in the geopolitics and energy markets space. By entering your diesel price, vehicle mpg, daily miles, you get instant results including cost per mile, daily fuel cost, weekly fuel cost. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "A Fuel-Only Number, On Purpose",
+        "body": "This calculator answers one question: at today's diesel price, what does a specific truck cost to run, per mile, in fuel alone? It takes four inputs — diesel price per gallon, the vehicle's MPG, daily miles, and days run per week — and skips everything else a full fleet cost model would ask for. That's deliberate. Dispatchers, owner-operators, and fleet managers in trucking, last-mile delivery, and farm equipment operations often need a fuel number in the next thirty seconds, not a depreciation schedule. If you're building a complete per-mile ownership figure that includes insurance, maintenance, registration, and depreciation alongside fuel, that's a different calculation with a different calculator; this one is built for fast fuel math, not the full picture."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting cost per mile right can make the difference between success and costly mistakes. In geopolitics and energy markets, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by analysts and informed citizens worldwide, giving you confidence that your numbers are correct. Use it to understand global dynamics with precision and avoid common pitfalls that trip up beginners."
+        "title": "Why MPG Swings So Much Between Trucks",
+        "body": "Diesel price is the same for every truck filling up at the same station on the same day. MPG is not, and that's where most of the real variation in cost per mile comes from. A loaded Class 8 long-haul semi typically runs somewhere in the 6-8 MPG range, depending on trailer aerodynamics, load weight, and terrain. A lighter box truck or cargo van used for regional delivery can run well above that — sometimes into the teens. Drop a farm tractor or combine into the mix and the number changes again based on PTO load and field conditions rather than highway speed. The practical effect: at one diesel price, a mixed fleet can have a 2-3x spread in cost per mile across its own vehicles, which is exactly why this tool lets you re-run the numbers per truck instead of applying one fleet-wide average."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your diesel price and need to find the right cost per mile. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "From Cost Per Mile to a Real Weekly Number",
+        "body": "A cost-per-mile figure only becomes useful once it's scaled to how much a truck actually runs. Take a concrete case: diesel at $3.85/gallon, a truck averaging 6.5 MPG, running 450 miles a day, 5 days a week. Cost per mile is $3.85 ÷ 6.5 ≈ $0.592/mile. At 450 miles a day, that's $0.592 × 450 ≈ $266.54 in daily fuel cost. Over a 5-day week, that's $266.54 × 5 ≈ $1,332.69 in weekly fuel spend for that one truck — and roughly $69,300 a year if the schedule holds. That weekly figure is what a dispatcher checks against a route's revenue before accepting a load, and it's the number that moves first — and fastest — when diesel prices shift."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Diesel Price ($/gal)",
-      "description": "Start by entering your diesel price — this is the primary input for the calculation."
+      "title": "Enter Today's Diesel Price",
+      "description": "Pull the current per-gallon price from your fuel card statement, a terminal rack price, or the pump you actually buy from — this single number drives every dollar figure that follows it."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: vehicle mpg, daily miles, days per week. Each value refines the calculation for greater accuracy."
+      "title": "Enter the Truck's Real MPG",
+      "description": "Use the vehicle's trailing average under load, not a spec sheet figure. A loaded Class 8 semi typically runs 6-8 MPG; a lighter box truck or delivery van can run well above that."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Set Daily Miles and Days Run Per Week",
+      "description": "Enter the route or schedule you're actually evaluating — dispatch miles for a specific lane, or a typical weekly pattern if you're budgeting for a driver or truck."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your cost per mile, daily fuel cost, weekly fuel cost. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Compare Cost Per Mile, Then Check the Weekly Total",
+      "description": "Use the per-mile figure to compare trucks or routes head-to-head at the same diesel price; use the daily and weekly totals to check the fuel budget against a rate or a surcharge."
     }
   ],
   "tips": [
-    "Double-check your diesel price before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both cost per mile and daily fuel cost — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to understand global dynamics.",
-    "If you're unsure about your days per week, start with a conservative estimate and adjust from there."
+    "Re-run the numbers whenever diesel moves more than a few cents a gallon — cost per mile scales linearly with price, so a $0.30/gallon jump on a 6.5 MPG truck adds about $0.046 to every mile, which adds up fast over a week of running.",
+    "Use a trailing MPG calculated from real fuel purchases and odometer readings, not a manufacturer spec — loaded, real-world MPG is almost always lower than an unloaded test figure.",
+    "When comparing two trucks or two routes, hold the diesel price constant and change only the MPG or mileage — that isolates the variable you're actually trying to evaluate.",
+    "If you negotiate fuel surcharges, this fuel-only figure is closer to what carriers index against than a full ownership-cost number — keep the two straight when you're talking to a broker or shipper.",
+    "For delivery vans or farm equipment, plug in the lower daily mileage and higher MPG typical of that equipment; the formula doesn't change, only the inputs do."
   ]
 }

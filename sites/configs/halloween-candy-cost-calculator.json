@@ -14,31 +14,89 @@
   "jsonLdDescription": "Halloween Candy Cost Calculator: Calculate how much candy you need and what it will cost for trick-or-treaters. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Halloween Candy Cost Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"expectedKids\">Expected Trick-or-Treaters</label>\n      <input type=\"number\" id=\"expectedKids\" value=\"80\" min=\"0\" max=\"500\" step=\"10\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"piecesPerKid\">Pieces per Child</label>\n      <input type=\"number\" id=\"piecesPerKid\" value=\"3\" min=\"1\" max=\"10\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"candyQuality\">Candy Quality</label>\n      <select id=\"candyQuality\"><option value=\"budget\">Budget Mix ($0.08/piece)</option><option value=\"mid\" selected>Name Brand Mix ($0.15/piece)</option><option value=\"fullsize\">Full-Size Bars ($1.00/piece)</option><option value=\"premium\">Premium/King Size ($1.50/piece)</option></select>\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"decorBudget\">Decoration Budget ($)</label>\n      <input type=\"number\" id=\"decorBudget\" value=\"50\" min=\"0\" step=\"10\" inputmode=\"decimal\">\n    </div>\n  </div>\n    <div class=\"input-group\">\n      <label for=\"bufferPct\">Extra Buffer (%)</label>\n      <input type=\"number\" id=\"bufferPct\" value=\"20\" min=\"0\" max=\"50\" step=\"5\" inputmode=\"decimal\">\n    </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Total Pieces Needed</div>\n        <div class=\"result-value\" id=\"totalPieces\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Candy Cost</div>\n        <div class=\"result-value\" id=\"candyCost\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Total Halloween Budget</div>\n        <div class=\"result-value\" id=\"totalHalloween\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Cost per Trick-or-Treater</div>\n        <div class=\"result-value\" id=\"costPerKid\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Bags to Buy (est.)</div>\n        <div class=\"result-value\" id=\"bagsNeeded\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This halloween candy cost calculator uses established formulas to provide accurate results.",
+    "intro": "Candy math for Halloween comes down to three numbers working against each other: how many kids actually ring your bell, how many pieces each one grabs, and what you're paying per piece at checkout. This calculator runs those three through a buffer so the bowl doesn't go empty at 7:45 pm, then layers your decoration spend on top to show what the night really costs.",
     "rules": [
-      "Total Pieces = Expected Kids x Pieces per Child x (1 + Buffer %)",
-      "Candy Cost = Total Pieces x Cost per Piece",
-      "Bags Needed = Total Pieces / Pieces per Bag",
-      "Cost per Trick-or-Treater = Candy Cost / Expected Kids"
+      "Total Pieces Needed = Expected Trick-or-Treaters × Pieces per Child × (1 + Buffer %) — the buffer covers the early rush when turnout tends to run ahead of plan",
+      "Candy Cost = Total Pieces × Cost per Piece for your chosen quality tier — this is where bulk bag size moves the total the most",
+      "Bags to Buy ≈ Total Pieces ÷ Pieces per Bag, rounded up — better to have a full spare bag than an open one that runs out mid-evening",
+      "Cost per Trick-or-Treater = Candy Cost ÷ Expected Trick-or-Treaters — useful for comparing this year's spend against last year's or against what neighbors report"
     ],
-    "outro": "Results are estimates. Consult a professional for critical decisions."
+    "outro": "These are planning numbers, not guarantees. A mild Friday-night Halloween can pull 30% more kids than a cold Tuesday, and one elaborately decorated house on the block can redirect half the street your way. Treat the buffer percentage as insurance against that variance, not as padding you can skip."
   },
+  "howWeCalculate": {
+    "intro": "The calculator multiplies Expected Trick-or-Treaters by Pieces per Child to get a baseline piece count, inflates that by your buffer percentage to absorb turnout swings, then prices the buffered total against the per-piece cost of the candy tier you selected.",
+    "steps": [
+      "Start with Expected Trick-or-Treaters × Pieces per Child to get a baseline piece count before any cushion.",
+      "Apply the buffer percentage on top of that baseline — this exists to cover the early-evening rush, not to round up your estimate for no reason.",
+      "Multiply the buffered piece count by the per-piece cost for your selected candy quality tier to get total candy spend.",
+      "Add your decoration budget to candy spend for the full Halloween outlay, then divide that total by expected trick-or-treaters to get a per-kid figure you can compare year over year."
+    ],
+    "disclaimer": "Trick-or-treater turnout is genuinely volatile — weather, whether Halloween lands on a weekend, and even what neighbors post about your street can shift actual numbers by 30% or more from your estimate."
+  },
+  "whenToUse": {
+    "intro": "This tool is built for the gap between 'I have no idea how much candy to buy' and standing in the candy aisle doing mental math with a cart already half full.",
+    "scenarios": [
+      "Before your first Halloween in a new house, when you don't yet know the street's typical turnout",
+      "When deciding between two mid-size name-brand bags or one jumbo bulk bag at the warehouse store",
+      "When splitting Halloween costs with a co-host or roommate and you need a clean number to divide",
+      "When you ran out of candy before 8 pm last year and want to size the buffer correctly this time",
+      "When comparing a cheap filler candy against a smaller allotment of name-brand favorites to see which stretches the budget further"
+    ]
+  },
+  "tips": [
+    "Shop November 1st clearance for next year's candy — Halloween candy routinely drops 50-75% the day after the holiday, the single best discount window of the year. Chocolate-based candy freezes well, so buying a year ahead at clearance pricing is a real strategy, not just a meme.",
+    "Stretch a tight budget by mixing tiers: put a small handful of name-brand favorites where kids can see them and fill the rest of the bowl with a cheaper mixed bag. Most trick-or-treaters grab whatever's offered and rarely compare bag to bag.",
+    "Buy the bigger bag whenever the per-piece price drops — a 300-piece bag is almost always cheaper per piece than three 100-piece bags of similar candy, even though the sticker price looks larger at checkout.",
+    "Set aside a small non-candy bowl — stickers, temporary tattoos, or glow bracelets — for the Teal Pumpkin Project. A teal pumpkin on the porch signals allergy-safe options to parents of kids with food allergies, and non-candy items often cost just a few cents per piece in bulk.",
+    "If your street has historically run dry early, raise the buffer percentage past 20% instead of just adding more pieces per child — a bigger buffer keeps your per-kid ratio consistent even when turnout spikes.",
+    "Tally actual trick-or-treater counts this year (count how many times you refill the bowl, or keep a tally by the door) — that number is far more useful for next October's estimate than guessing fresh every year."
+  ],
+  "howToSteps": [
+    {
+      "title": "Estimate Your Trick-or-Treater Count",
+      "description": "Rural or spread-out streets often see only 10-40 kids all night; typical suburban blocks see 50-100; dense subdivisions, cul-de-sacs, and streets known for going all-out on decorations can pull 150-300 or more. Ask neighbors what they saw last year for the best baseline."
+    },
+    {
+      "title": "Set Pieces per Child",
+      "description": "2-3 pieces per child is standard for most streets. Go lower (1-2) if you're budgeting for full-size bars, higher (3-4) if kids are self-serving from an open bowl."
+    },
+    {
+      "title": "Pick Your Candy Quality Tier",
+      "description": "Match the tier to realistic per-piece cost. Bulk mixed bags in the 200-300ct range run roughly $0.05-0.08 per piece; mid-range name-brand fun-size bags (commonly sold around 100-110 pieces) run closer to $0.11-0.17 per piece once the brand premium is included."
+    },
+    {
+      "title": "Add Your Decoration Budget and Buffer",
+      "description": "Enter decoration spend separately from candy spend, and set the buffer to 15-25% so an early rush doesn't empty the bowl before the late crowd shows up."
+    },
+    {
+      "title": "Calculate and Compare",
+      "description": "Review total pieces, candy cost, bags to buy, and cost per trick-or-treater. Re-run the numbers with a different quality tier or buffer to see exactly how much each choice moves the total."
+    }
+  ],
   "faq": [
     {
-      "question": "How much candy do I need for Halloween?",
-      "answer": "Plan for 2-3 pieces per child. In an average suburban neighborhood, expect 50-100 trick-or-treaters. Buy 20% extra as a buffer. Track your numbers each year to refine the estimate."
+      "question": "How many trick-or-treaters should I actually expect?",
+      "answer": "It depends heavily on neighborhood density. Rural or low-foot-traffic streets often see only 10-40 kids all night. Typical suburban blocks see 50-100. Dense subdivisions, busy cul-de-sacs, and streets known for elaborate decorations can pull 150-300 or more — sometimes double a 'normal' street just a few blocks over. Ask neighbors who've lived there longer, or check local trick-or-treating hour announcements, which sometimes hint at expected turnout."
     },
     {
-      "question": "What is the most cost-effective Halloween candy?",
-      "answer": "Bulk variety bags from warehouse stores offer the best per-piece value at $0.06-0.10 each. Name brand bags from grocery stores average $0.12-0.18 per piece. Buy after-season clearance candy for next year at 50-75% off."
+      "question": "Why does bag size change the price per piece so much?",
+      "answer": "Packaging and brand margin, not the candy itself, drive most of the per-piece cost. A 105-piece bag of name-brand fun-size chocolate typically runs $12-18 at a grocery store, which works out to about $0.11-0.17 per piece. A 300-piece bag of cheaper mixed candy (Tootsie Rolls, Dum-Dums, generic taffy) runs $15-20, or roughly $0.05-0.07 per piece — less than half the cost per piece for a similar total spend. The bigger bag almost always wins on pure cost-per-piece, even when it feels like a bigger purchase at checkout."
     },
     {
-      "question": "When is the best time to buy Halloween candy?",
-      "answer": "Buy candy in early-to-mid October for the best selection. Prices are lowest at warehouse stores. Avoid buying too early or you will eat it before Halloween. November 1st clearance sales offer 50-75% off."
+      "question": "How big should my buffer percentage be?",
+      "answer": "15-25% is a reasonable range for most streets. Trick-or-treaters don't arrive at a steady rate — a disproportionate share shows up in the first 60-90 minutes after sunset, so a bowl sized for an 'average' night can run dry well before the night ends even if the full-night total was estimated correctly. Running out and making a last-minute gas-station candy run almost always costs more per piece than the bulk bag you could have bought ahead of time, so the buffer is usually cheaper than the alternative."
     },
     {
-      "question": "Should I give out full-size bars?",
-      "answer": "Full-size bars make you the neighborhood hero but cost 7-10x more than fun-size. A compromise is giving full-size bars to the first 20-30 kids and switching to fun-size after that."
+      "question": "Is mixing cheap and premium candy actually worth it?",
+      "answer": "Usually, yes. Putting a small visible allotment of name-brand favorites at the front of the bowl while filling the bulk of it with a cheaper mixed bag gives the visual impression of generosity without paying name-brand prices for every piece. Most trick-or-treaters take whatever is offered in the moment and don't compare what they got to what the kid behind them got."
+    },
+    {
+      "question": "What should I hand out for kids with food allergies?",
+      "answer": "Keep a separate small bowl of non-candy items — stickers, temporary tattoos, small toys, or glow bracelets — and, if you want to signal it in advance, put a teal-painted pumpkin on your porch. This is the Teal Pumpkin Project, a widely recognized signal to parents of kids with food allergies that allergen-free options are available at your house. Non-candy items are often cheaper per piece in bulk than candy, so this can also reduce total cost."
+    },
+    {
+      "question": "When's the cheapest time of year to buy Halloween candy?",
+      "answer": "November 1st through the first week of November, when stores clear out unsold Halloween inventory at 50-75% off. This is the best discount window of the entire year — better than early-October sales. Chocolate-based candy holds up well in a freezer for months, so buying a full year's supply at clearance pricing and freezing it is a legitimate way to cut next year's cost substantially."
     }
   ],
   "relatedTools": [
@@ -46,5 +104,21 @@
     "valentines-day-spending-calculator"
   ],
   "category": "food-beverage",
-  "lastUpdated": "2026-03-12"
+  "lastUpdated": "2027-01-01",
+  "contentIntro": {
+    "sections": [
+      {
+        "title": "What This Calculator Solves",
+        "body": "Halloween candy budgeting has two failure modes: buying too little and running out before 8 pm with the porch light still on, or buying too much and working through leftovers into December. This calculator turns four inputs — expected trick-or-treaters, pieces per child, candy quality tier, and decoration spend — into one dollar figure, so the goal is to buy once, correctly, instead of making a panicked second store run on October 31st itself."
+      },
+      {
+        "title": "A Worked Example: 120 Trick-or-Treaters at 2 Pieces Each",
+        "body": "Say a street typically sees about 120 trick-or-treaters — a busy suburban block, though not the cul-de-sac that draws 300+. At 2 pieces per child, that's 120 × 2 = 240 pieces needed before any buffer. Add a 15% buffer to cover the early rush, when turnout often runs ahead of pace: 240 × 1.15 = 276 pieces. Pricing those at a mid-range name-brand tier of roughly $0.15 per piece gives a candy cost of 276 × $0.15 = $41.40. Add a $40 decoration budget for pumpkins, lights, and a fog machine, and the full Halloween outlay comes to $41.40 + $40 = $81.40, or about $0.68 per trick-or-treater. Swap in a bulk mixed-candy tier at $0.06 per piece instead, and the same 276 pieces cost just $16.56, dropping the total to $56.56 — a $25 difference that's entirely the cost of choosing name-brand chocolate over a bulk mix at this volume."
+      },
+      {
+        "title": "Why Bag Size and Buffer Percentage Move the Number More Than Anything Else",
+        "body": "Two variables do almost all the work in this calculation, and neither one is the trick-or-treater count itself. First, bag size: a 105-piece bag of name-brand fun-size chocolate typically costs $12-18 at a grocery store, which works out to about $0.11-0.17 per piece. A 300-piece bag of cheaper mixed candy runs $15-20, or roughly $0.05-0.07 per piece — less than half the cost per piece despite a similar total spend. Buying the larger bag, even of a less exciting candy, is usually the better trade unless brand-name chocolate out front specifically matters to you. Second, the buffer: bowls don't empty at a steady rate. A disproportionate share of trick-or-treaters show up in the first 60-90 minutes after sunset, so a bowl sized for an 'average' night can run dry by 7:30 even when the full-night total was estimated correctly. A 20-25% buffer is cheap insurance against that front-loading — running out and making a 9 pm gas-station candy run almost always costs more per piece than the bulk bag skipped earlier."
+      }
+    ]
+  }
 }

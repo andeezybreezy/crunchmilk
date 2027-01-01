@@ -14,100 +14,104 @@
   "jsonLdDescription": "Freelance Hourly Rate Calculator: Calculate what to charge as a freelancer. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Freelance Hourly Rate Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"targetSalary\">Target Annual Income ($)</label>\n      <input type=\"number\" id=\"targetSalary\" value=\"undefined\" min=\"20000\" max=\"500000\" step=\"5000\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"billableHours\">Billable Hours per Week</label>\n      <input type=\"number\" id=\"billableHours\" value=\"undefined\" min=\"5\" max=\"45\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"weeksOff\">Weeks Off per Year</label>\n      <input type=\"number\" id=\"weeksOff\" value=\"undefined\" min=\"0\" max=\"12\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"expensesPct\">Business Expenses (%)</label>\n      <input type=\"number\" id=\"expensesPct\" value=\"undefined\" min=\"10\" max=\"50\" step=\"5\" inputmode=\"decimal\">\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Minimum Hourly Rate</div>\n        <div class=\"result-value\" id=\"hourlyRate\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Day Rate (8hrs)</div>\n        <div class=\"result-value\" id=\"dayRate\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Weekly Rate</div>\n        <div class=\"result-value\" id=\"projectRate\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This freelance hourly rate calculator uses established formulas to provide accurate results.",
+    "intro": "This calculator runs the numbers in a fixed order: it grosses up your target income for business expenses first, converts your weekly billable hours and weeks off into one annual billable-hours figure, and only then divides revenue by capacity. Doing those steps in the opposite order — dividing first, adding expenses after — is how most back-of-envelope freelance rate math goes wrong.",
     "rules": [
       {
-        "name": "Hourly Rate",
-        "formula": "Rate = (Salary / (1 - Expense%)) / Billable Hours",
-        "explanation": "Target income grossed up for expenses divided by billable hours."
+        "name": "Minimum Hourly Rate",
+        "formula": "Hourly Rate = [Target Income ÷ (1 − Expense %)] ÷ [Billable Hours/Week × (52 − Weeks Off)]",
+        "explanation": "Revenue is grossed up for expenses first, then divided by the real number of hours you'll actually bill in a year — never the standard 2,080-hour (52 × 40) corporate work-year."
       }
     ],
-    "outro": "Tax laws and financial markets change frequently. Verify current rates with your financial institution."
+    "outro": "This figure is pre-tax revenue, not profit: it doesn't set aside money for self-employment tax, retirement contributions, or health insurance premiums. Those typically need to come out of the rate you charge, not out of whatever happens to be left over after you've already budgeted your take-home number."
   },
   "faq": [
     {
-      "question": "How do I set my freelance rate?",
-      "answer": "Start with your desired salary, add expenses and taxes, divide by billable hours."
+      "question": "Why does this give a much higher rate than my salary divided by 2,080 hours?",
+      "answer": "2,080 hours (52 weeks × 40 hours) assumes every working hour is billable and that you never take time off. Freelancers typically bill only 20-30 hours out of a 40-hour working week and lose several weeks a year to time off or slow periods, so the same take-home target has to come from far fewer paid hours — which pushes the hourly number up, sometimes by double."
     },
     {
-      "question": "What percentage of hours are billable?",
-      "answer": "Typically only 50-65% of working hours are billable - the rest is admin, marketing, etc."
+      "question": "How many of my hours should actually count as billable?",
+      "answer": "Track a few weeks honestly and count only hours spent on paid client deliverables — not proposals, admin, invoicing, or marketing. Most solo freelancers land between 20 and 30 billable hours out of a 40-hour working week. Use your own measured number here rather than assuming 40."
     },
     {
-      "question": "Is the Freelance Hourly Rate Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "Should I count slow periods between contracts as weeks off?",
+      "answer": "Yes. Any week with no billable client work reduces your annual billable-hours capacity the same way a vacation week does, even if you were technically available and looking for work. Leaving those weeks out of the 'weeks off' field will understate your real rate."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard financial planning formulas trusted by individuals and families. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "I don't track my expenses closely — what percentage should I use?",
+      "answer": "Freelancers in low-overhead service work often land around 10-15% of revenue; if you carry equipment, software subscriptions, insurance, or a coworking membership, 20-25% is more realistic. Underestimating this is a common way freelancers end up short of their real income target."
     },
     {
-      "question": "What target annual income should I enter?",
-      "answer": "Enter the most accurate target annual income value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "Does the resulting rate already account for income tax?",
+      "answer": "No. The output is the pre-tax revenue you need to generate — self-employment tax, income tax, and retirement contributions all come out of that number afterward, so budget for them separately instead of treating the hourly rate as spendable cash."
+    },
+    {
+      "question": "This rate looks higher than I expected to charge — what do I do with that?",
+      "answer": "Treat it as a floor, not a target: it's the minimum rate that clears your income goal given your real billable capacity. If market rates in your field sit below this number, that's a signal to raise billable hours, cut expenses, or revisit the take-home income you're solving for — not to quietly undercharge and hope the gap closes itself."
     }
   ],
   "relatedTools": [],
   "howWeCalculate": {
-    "intro": "This freelance hourly rate calculator uses established formulas and current data to provide accurate estimates.",
+    "intro": "The calculator runs three steps in a fixed order, because doing them out of sequence is the most common reason freelancers underprice themselves.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Gross up your target take-home income by your business expense percentage, since expenses get paid out of revenue before any of it reaches you",
+      "Multiply billable hours per week by (52 minus weeks off) to get your real annual billable-hours capacity — not the standard 2,080-hour work-year",
+      "Divide the grossed-up revenue figure by your annual billable hours to get the minimum hourly rate that hits your target",
+      "Extend that hourly figure into an 8-hour day rate and a full billable-week rate so it's ready to quote"
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "This is a revenue target, not a take-home guarantee — it doesn't model income tax brackets, retirement savings, or irregular client payment timing, each of which can change the rate you actually need to charge."
   },
   "whenToUse": {
-    "intro": "This freelance hourly rate calculator is designed for anyone who needs quick, reliable estimates.",
+    "intro": "Reach for this calculator when you need a fast number, not a full business plan. For an itemized cost model with a separate line for salary, expenses, vacation and sick days, and an explicit profit margin, a more detailed freelance rate worksheet is the better fit — this one is built for speed.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received",
-      "When teaching or learning about the concepts behind these calculations"
+      "You have a number in your head, such as a past salary, and want to convert it into a freelance rate in under a minute",
+      "A prospective client asks what you charge and you need a sanity check before quoting a figure on the call",
+      "You're deciding whether to take a project at a flat fee and want to see if it clears your real hourly minimum",
+      "You're weighing fewer billable hours against more time off, or the reverse, and want to see how each trade-off moves your required rate",
+      "You want a quick second opinion on a rate you already worked out by hand, without re-deriving the formula yourself"
     ]
   },
   "category": "finance",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Freelance Hourly Rate Calculator?",
-        "body": "The Freelance Hourly Rate Calculator is a free online tool designed for individuals and families who need quick, accurate calculations in the financial planning space. By entering your target annual income, billable hours per week, weeks off per year, you get instant results including minimum hourly rate, day rate, weekly rate. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "The Math Mistake That Undercuts New Freelancers",
+        "body": "Most freelancers set their hourly rate by taking a target salary and dividing it by 2,080 hours — the 52-week, 40-hour corporate work-year. That number is wrong for two separate reasons. First, a 40-hour working week for a freelancer is not a 40-hour billable week: client work, sales calls, invoicing, bookkeeping, and the unpaid hours spent chasing the next contract all eat into the week before a single hour gets billed. Most solo operators bill somewhere between 20 and 30 hours out of a 40-hour working week — the rest is the unpaid cost of running a business. Second, the 2,080-hour assumption ignores that freelancers take unpaid time off; every week away from the desk is a week of zero revenue, not a week covered by salaried PTO. This calculator reverse-engineers a target take-home number into an hourly rate using your real billable capacity, rather than the corporate-calendar fiction."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting minimum hourly rate right can make the difference between success and costly mistakes. In financial planning, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by individuals and families worldwide, giving you confidence that your numbers are correct. Use it to manage your finances with precision and avoid common pitfalls that trip up beginners."
+        "title": "Why Billable Hours, Weeks Off, and Expenses Interact",
+        "body": "Billable hours per week and total working hours per week are different numbers, and conflating them is the single biggest rate-setting error freelancers make. If you work 40 hours but only bill 25, your rate has to cover 40 hours of labor using revenue earned in 25 of them. Weeks off compound this: your annual billable capacity isn't billable hours × 52, it's billable hours × (52 − weeks off), so every week of vacation, illness, or a dry spell between contracts shrinks the pool of hours your income has to come from. Expenses are the third lever, and the one people calculate backwards. Business costs are paid out of revenue before take-home income exists, so they have to be added on top of your target income before you divide — never subtracted from the rate afterward. The correct order is: gross up for expenses first, then divide by real annual billable hours."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your target annual income and need to find the right minimum hourly rate. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "Full Worked Example: $70,000 Target, 25 Billable Hours/Week, 4 Weeks Off, 15% Expenses",
+        "body": "Say you want $70,000 in take-home income, you realistically bill 25 hours a week, you take 4 weeks off a year, and business expenses — software, insurance, a coworking desk, accounting — run 15% of revenue. Step one: gross up for expenses. $70,000 ÷ (1 − 0.15) = $70,000 ÷ 0.85 ≈ $82,353 — that's the revenue you need to generate before expenses come out, not after. Step two: find annual billable hours. 25 hours/week × (52 − 4 weeks off) = 25 × 48 = 1,200 billable hours for the year. Step three: divide. $82,353 ÷ 1,200 ≈ $68.63/hour — roughly $549 for an 8-hour billable day, or about $1,716 for a full 25-hour billable week. Compare that to the naive shortcut: $70,000 ÷ 2,080 ≈ $33.65/hour. The $34.98/hour gap between those two numbers is exactly the cost of ignoring non-billable time, weeks off, and expenses — the part most back-of-envelope rate math leaves out."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Target Annual Income ($)",
-      "description": "Start by entering your target annual income — this is the primary input for the calculation."
+      "title": "Enter your target take-home income",
+      "description": "This is what you want to actually keep, before the calculator grosses it up for business expenses — not a revenue figure you're guessing at."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: billable hours per week, weeks off per year, business expenses. Each value refines the calculation for greater accuracy."
+      "title": "Enter your real billable hours per week",
+      "description": "Not total working hours. If you work 40 hours but only 25 are client-billable, enter 25 — the other 15 are the unpaid cost of running the business."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Enter weeks off per year",
+      "description": "Include vacation, sick time, and any stretch where you expect zero billable work, such as time spent between contracts."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your minimum hourly rate, day rate, weekly rate. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Enter your business expense percentage",
+      "description": "Estimate software, insurance, equipment, and workspace costs as a share of revenue. The calculator adds this on top of your income target before dividing by hours, not after."
     }
   ],
   "tips": [
-    "Double-check your target annual income before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both minimum hourly rate and day rate — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to manage your finances.",
-    "If you're unsure about your business expenses, start with a conservative estimate and adjust from there."
+    "Count billable hours honestly — proposals, invoicing, and marketing are real work, but they aren't billable work, and including them inflates your hours and deflates your rate.",
+    "If you don't know your expense percentage yet, add up last year's software, insurance, equipment, and workspace costs and divide by revenue — guessing low is the most common way freelancers end up underpriced.",
+    "Weeks off covers more than vacation: sick days, slow seasons with no client work, and gaps between contracts all shrink your annual billable hours the same way.",
+    "Run the numbers twice — once at your current billable hours, once assuming a retainer frees up 5 more billable hours a week — to see what that extra capacity is actually worth.",
+    "This output is pre-tax revenue, not take-home pay — set aside for self-employment tax and retirement separately rather than treating the number as spendable cash."
   ]
 }

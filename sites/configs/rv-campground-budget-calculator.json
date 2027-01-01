@@ -14,100 +14,105 @@
   "jsonLdDescription": "RV Campground Budget Calculator: Budget your RV campground costs for a trip. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>RV Campground Budget Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"nights\">Total Nights</label>\n      <input type=\"number\" id=\"nights\" value=\"undefined\" min=\"1\" max=\"365\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"privateNights\">Nights at Private Parks</label>\n      <input type=\"number\" id=\"privateNights\" value=\"undefined\" min=\"0\" max=\"365\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"publicNights\">Nights at Public/State Parks</label>\n      <input type=\"number\" id=\"publicNights\" value=\"undefined\" min=\"0\" max=\"365\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"freeNights\">Free Camping Nights</label>\n      <input type=\"number\" id=\"freeNights\" value=\"undefined\" min=\"0\" max=\"365\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Total Campground Cost</div>\n        <div class=\"result-value\" id=\"totalCost\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Average per Night</div>\n        <div class=\"result-value\" id=\"avgPerNight\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This rv campground budget calculator uses established formulas to provide accurate results.",
+    "intro": "The calculator multiplies your private-park nights by a typical full-hookup rate and your public-park nights by a typical state or public campground rate, then adds the two together. Free camping nights — boondocking on BLM or national forest land, overnight lots, Harvest Hosts stays — contribute $0 to the total by definition, since there's no site fee. The result is split into a total trip cost and a blended average per night across every night of the trip, paid and free combined.",
     "rules": [
       {
-        "name": "Total Cost",
-        "formula": "Cost = (Private Nights × $55) + (Public Nights × $30)",
-        "explanation": "Average rates for private and public campgrounds."
+        "name": "Total Campground Cost",
+        "formula": "Cost = (Private Nights × $55) + (Public Nights × $30) + (Free Nights × $0)",
+        "explanation": "$55 reflects a typical off-peak full-hookup private RV park or resort rate; $30 reflects a typical state, national forest, or other public campground rate with partial hookups. Free nights add nothing to the total — the cost of that camping shows up elsewhere, in fuel, propane, and dump-station spending, not in a site fee."
+      },
+      {
+        "name": "Average Cost per Night",
+        "formula": "Average = Total Campground Cost ÷ Total Nights",
+        "explanation": "Dividing by every night of the trip — not just the paid ones — gives the real blended rate. A trip heavy on boondocking shows a realistically low average; one booked entirely at resort parks shows the average you'd actually expect to pay every night."
       }
     ],
-    "outro": "Results are estimates based on standard formulas. Verify with current local data for your specific situation."
+    "outro": "These per-category rates are planning defaults, not quoted prices. Private-park rates swing from under $30/night in the rural Midwest off-season to well over $100 at premium resorts in peak summer near coastal areas or national park gateways. Public campground fees vary by state and by whether you qualify for a senior, veteran, or America the Beautiful pass discount. Check the listed rates for the specific parks on your route — especially for travel in July, August, or around major holidays — before treating this as a final budget."
   },
   "faq": [
     {
-      "question": "How much do RV campgrounds cost?",
-      "answer": "Private parks average $40-70/night, public parks $20-40, and free BLM/dispersed camping is $0."
+      "question": "How much should I budget per night for a trip that mixes camping types?",
+      "answer": "It depends on your split, but a moderate mix — roughly a third private, a third public, a third free — usually blends to somewhere around $25-35 a night overall, even though the paid nights themselves average $40-55. A trip leaning heavily on private resorts can push the blended average well past $50; one leaning heavily on boondocking can bring it under $20. Enter your own expected split to get the real number for your route instead of relying on a rule of thumb."
     },
     {
-      "question": "How to reduce campground costs?",
-      "answer": "Mix free camping with paid parks, use memberships like Thousand Trails or Passport America."
+      "question": "What's a realistic ratio of free camping to paid nights?",
+      "answer": "Many experienced RVers aim for roughly one free or boondocking night for every two or three paid nights. That's usually enough to meaningfully lower the blended average without overloading fresh-water tanks, gray/black tank capacity, or battery and solar capacity, which typically run 2-4 days between needing a dump station or full recharge."
     },
     {
-      "question": "Is the RV Campground Budget Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "Do membership programs like Passport America or Good Sam actually save money?",
+      "answer": "Yes, at participating parks. Passport America commonly discounts 50% off the regular rate (usually capped at a certain number of nights per stay), while Good Sam and KOA Value Kard discounts are typically in the 10% range. The annual membership fee ($35-$50 range for most of these programs) pays for itself within a handful of private-park nights on most multi-week trips."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard practical calculation formulas trusted by users. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "Is free camping really free, or are there hidden costs?",
+      "answer": "The site fee is $0, but boondocking isn't cost-free. Without hookups, you're either running a generator (fuel cost) or relying on battery and solar capacity that eventually needs recharging, and you'll still need propane for heat/cooking and a paid dump station every few days to empty holding tanks. Budget roughly $5-15 per free night for fuel and consumables rather than treating it as a true zero."
     },
     {
-      "question": "What total nights should I enter?",
-      "answer": "Enter the most accurate total nights value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "Why is my public campground rate higher than I expected?",
+      "answer": "Two common reasons: the site only offers partial hookups (water/electric, no sewer) but is priced near private-park rates because of high demand — common at popular state parks or sites near national park entrances during peak season — or you're comparing a reservable, amenity-heavy public campground to a more basic one. Rates at public campgrounds can range from under $20 at a basic forest service site to $45+ at a popular state park on a weekend."
     }
   ],
   "relatedTools": [],
   "howWeCalculate": {
-    "intro": "This rv campground budget calculator uses established formulas and current data to provide accurate estimates.",
+    "intro": "Here's a full worked example. Say you're planning a 20-night trip: 8 nights at private RV parks or resorts, 7 nights at public state or national forest campgrounds, and 5 free camping nights. At a typical $55/night private-park rate, those 8 nights cost 8 × $55 = $440. At a typical $30/night public rate, the 7 nights cost 7 × $30 = $210. The 5 free nights add $0. Total campground cost: $440 + $210 + $0 = $650. Spread across all 20 nights — paid and free together — that's $650 ÷ 20 = $32.50 per night on average, even though your 15 paid nights alone averaged $43.33 ($650 ÷ 15). The free nights pull the real per-night cost down by about 25% compared to a trip where every night was a paid stay. That blended figure, not the per-category rate, is the number worth comparing against your actual trip budget.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Enter your trip's total night count — the full length of the trip, paid and free combined.",
+      "Split those nights into private-park nights, public/state-park nights, and free camping nights; the three categories should add up to your total.",
+      "The calculator applies a typical per-night rate to each paid category and adds them together — free nights contribute $0 — to produce your total campground cost.",
+      "It divides that total by your total nights to get the blended average cost per night, which is the figure most useful for comparing routes or tracking a running trip budget."
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "The $55 and $30 per-night figures are planning averages, not quotes from specific campgrounds. Actual rates depend on region, season, site amenities (sewer hookup, 50-amp power, pull-through access), and any membership discounts you hold. Once you've picked specific parks, swap in their listed rates for a more precise number."
   },
   "whenToUse": {
-    "intro": "This rv campground budget calculator is designed for anyone who needs quick, reliable estimates.",
+    "intro": "This calculator fits the planning stage of an RV trip — once you have a rough route and a sense of how many nights you'll need at each type of stop, before you start making reservations.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received",
-      "When teaching or learning about the concepts behind these calculations"
+      "Mapping a multi-week trip and figuring out how many boondocking nights you need to afford a few private-resort stays along the way",
+      "Comparing a state-park-heavy route against a private-resort-heavy route before you start booking sites",
+      "Checking whether a planned camping mix fits a fixed trip budget, and adjusting the split between private, public, and free nights if it doesn't",
+      "Re-budgeting mid-trip when your actual camping mix has drifted from what you originally planned",
+      "Estimating costs for a new full-time or snowbird route where nightly rates and camping-type split are still open questions"
     ]
   },
   "category": "rv",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
         "title": "What Is the RV Campground Budget Calculator?",
-        "body": "The RV Campground Budget Calculator is a free online tool designed for users who need quick, accurate calculations in the practical calculation space. By entering your total nights, nights at private parks, nights at public/state parks, you get instant results including total campground cost, average per night. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "body": "Most RV trip budgets go wrong for one reason: people price every night as if it's a peak-season private resort, then get surprised when a two-week loop ends up costing half of what they feared — or double, if they end up booking private parks by default because they didn't plan ahead. This calculator forces the real camping mix onto the page. Enter your total trip nights, then how many of those will be at full-hookup private RV parks or resorts, how many at public campgrounds run by a state, county, or the National Park Service or Forest Service, and how many will be free camping — boondocking on BLM or national forest land, overnight stays at a Walmart or Cracker Barrel lot, or a night through Harvest Hosts. The calculator returns your total campground cost and, more usefully, the blended average cost per night across the whole trip, which is the number that actually tells you whether a route fits your budget."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting total campground cost right can make the difference between success and costly mistakes. In practical calculation, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by users worldwide, giving you confidence that your numbers are correct. Use it to get accurate results with precision and avoid common pitfalls that trip up beginners."
+        "title": "Why Mixing Camping Types Changes Your Bottom Line",
+        "body": "Private RV parks and resorts with full hookups — water, 30/50-amp power, sewer, often a pool and laundry room — typically run $35 to $75 a night outside peak season, and $90-plus at resort-style parks in places like coastal Florida, the Smoky Mountains, or right outside a national park entrance in summer. Public campgrounds — state parks, national forest campgrounds, Army Corps of Engineers lakes — usually land in the $20 to $45 range, often with only water and electric and no sewer, sometimes discounted further with a senior or America the Beautiful annual pass. Free camping costs $0 in site fees, but it isn't actually free: no hookups means running a generator or drawing down battery and solar capacity, and you'll still pay for propane, occasional dump-station visits, and the fuel to reach a boondocking spot that's usually farther off the highway. Experienced RVers generally aim for something close to one free or boondocking night for every two or three paid nights — enough to pull the blended average down meaningfully without stretching holding tanks and battery capacity past their limit."
       },
       {
         "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your total nights and need to find the right total campground cost. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "body": "Use it before you commit to a route, not after you've already prepaid a string of reservations. If you're planning a three-week trip with a few resort nights near family, several state-park nights for hiking, and boondocking in between to keep costs down, plug in the expected night count for each category before booking anything — shifting two nights from a private park to free camping is easy on paper and much harder after a non-refundable deposit. It's equally useful mid-trip: if you're three weeks into a six-week loop and running over budget, re-enter your remaining nights to see how many need to be free camping to land back on target by the end."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Total Nights",
-      "description": "Start by entering your total nights — this is the primary input for the calculation."
+      "title": "Enter Your Total Trip Nights",
+      "description": "Enter the full length of the trip in nights — every night you'll be away, whether you're paying for the site or not."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: nights at private parks, nights at public/state parks, free camping nights. Each value refines the calculation for greater accuracy."
+      "title": "Break Down Your Camping Mix",
+      "description": "Fill in how many nights you expect at private RV parks or resorts, how many at public state or national forest campgrounds, and how many will be free camping (boondocking, Harvest Hosts, overnight lots). These three should add up to your total nights."
     },
     {
       "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "description": "The calculator applies typical per-night rates to your paid categories and totals everything up instantly."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your total campground cost, average per night. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Check Your Blended Average",
+      "description": "Compare the total campground cost and the average per night against your trip budget, then adjust the split between camping types and recalculate if the average needs to come down."
     }
   ],
   "tips": [
-    "Double-check your total nights before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both total campground cost and average per night — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to get accurate results.",
-    "If you're unsure about your free camping nights, start with a conservative estimate and adjust from there."
+    "Passport America, Good Sam, and KOA Value Kard memberships typically knock 10-50% off private-park rates at participating locations — usually worth the $35-to-$50 annual fee if you're booking more than a handful of private-park nights on the trip.",
+    "Shoulder-season travel (spring and fall rather than June through August) often cuts private-resort rates by $10-$20 a night and makes public campground reservations far easier to land.",
+    "Budget a contingency for your free camping nights — generator fuel, propane refills, and the occasional $10-$20 dump-station fee add real cost even when the site itself shows $0.",
+    "If your public-park nights only include water and electric, plan for a dump-station stop every few days rather than assuming full hookups the whole way through.",
+    "Run the calculator with a couple of different night-count splits before booking — shifting even 2-3 nights from private parks to free camping can noticeably lower your blended average without changing the route itself."
   ]
 }
