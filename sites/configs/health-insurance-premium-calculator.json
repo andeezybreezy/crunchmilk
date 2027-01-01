@@ -14,100 +14,100 @@
   "jsonLdDescription": "Health Insurance Premium Calculator: Estimate your ACA marketplace health insurance premium. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Health Insurance Premium Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"income\">Annual Income ($)</label>\n      <input type=\"number\" id=\"income\" value=\"undefined\" min=\"10000\" max=\"500000\" step=\"1000\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"age\">Age</label>\n      <input type=\"number\" id=\"age\" value=\"undefined\" min=\"18\" max=\"64\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"familySize\">Family Size</label>\n      <input type=\"number\" id=\"familySize\" value=\"undefined\" min=\"1\" max=\"10\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"tier\">Plan Tier</label>\n      <select id=\"tier\"><option value=\"Bronze\" selected>Bronze</option><option value=\"Silver\">Silver</option><option value=\"Gold\">Gold</option><option value=\"Platinum\">Platinum</option><option value=\"tier\">tier</option></select>\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Estimated Monthly Premium</div>\n        <div class=\"result-value\" id=\"monthlyPremium\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Annual Premium</div>\n        <div class=\"result-value\" id=\"annualPremium\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Estimated Subsidy</div>\n        <div class=\"result-value\" id=\"subsidy\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This health insurance premium calculator uses established formulas to provide accurate results.",
+    "intro": "This tool reconstructs the rating math insurers actually use on ACA marketplace plans: a base rate set by your age, scaled up for each person on the policy, minus whatever premium tax credit your income qualifies you for.",
     "rules": [
       {
         "name": "Premium",
         "formula": "Premium = Base × Age Factor × Family Size Factor - Subsidy",
-        "explanation": "Adjusted base premium minus any applicable subsidies."
+        "explanation": "The age factor follows the ACA's 3:1 age-rating band — a 64-year-old's base rate can legally run up to three times a 21-year-old's, and the curve is not linear: it climbs gently through the 20s and 30s, then steepens sharply after about age 50. The family size factor adds a separately rated premium for each additional person on the policy, capped at the three oldest dependent children under the ACA's child-rating rule. The subsidy term subtracts the premium tax credit tied to your household income as a percentage of the Federal Poverty Level — lower income relative to the FPL means a larger credit."
       }
     ],
-    "outro": "Insurance rates depend on many individual factors. Get personalized quotes from licensed providers."
+    "outro": "A real marketplace quote also factors in your exact insurer, ZIP code rating area, and — in most states — a tobacco-use surcharge of up to 50%, none of which this calculator can see. Treat the number above as a budgeting range, not a rate you can enroll at."
   },
   "faq": [
     {
-      "question": "Do I qualify for a subsidy?",
-      "answer": "If your income is below 400% of the federal poverty level, you may qualify for premium tax credits."
+      "question": "Why does a 64-year-old pay almost three times as much as a 21-year-old for the same plan?",
+      "answer": "Federal rules let insurers charge older adults up to 3× what they charge the youngest rated adults (21) for an identical plan — that's the ACA's age-rating band. The curve isn't a straight line: it rises gently through your 20s, 30s and 40s, then steepens noticeably after about age 50, which is why the jump from 55 to 60 costs more than the same five years did at 30 to 35."
     },
     {
-      "question": "What plan tier should I choose?",
-      "answer": "Bronze for low premiums/high deductibles, Silver for subsidies, Gold/Platinum for frequent care."
+      "question": "What's actually different between a Bronze and a Platinum plan?",
+      "answer": "The metal tier sets actuarial value — the share of an average enrollee's medical costs the plan is priced to cover. Bronze ≈ 60%, Silver ≈ 70%, Gold ≈ 80%, Platinum ≈ 90%. Higher tiers charge a higher monthly premium in exchange for lower deductibles and copays, so the plan with the lowest sticker price isn't necessarily the cheapest option if you expect to use a lot of care that year."
     },
     {
-      "question": "Is the Health Insurance Premium Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "Does adding my kids to the policy multiply the premium by however many I have?",
+      "answer": "No. Each additional adult is rated at their own age-based premium, but the ACA caps the number of dependent children counted toward the family rate at three — so a household with four or more kids on one policy pays the same total as one with exactly three, once you're past the third child."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard insurance planning formulas trusted by individuals and families. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "How does my income actually turn into a subsidy?",
+      "answer": "Marketplace premium tax credits compare your household income, expressed as a percentage of the Federal Poverty Level for your family size, against a sliding scale of how much income you're expected to contribute toward the benchmark (second-lowest-cost Silver) plan. Lower income relative to the FPL means a smaller expected contribution and a bigger credit; the credit shrinks as income climbs."
     },
     {
-      "question": "What annual income should I enter?",
-      "answer": "Enter the most accurate annual income value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "I got a raise mid-year — do I need to update my marketplace application?",
+      "answer": "Yes, and as soon as the change is confirmed rather than waiting until tax season. Subsidies are paid out during the year based on your estimated annual income; if actual income comes in higher than reported, you may owe back part of the credit at tax time, and if it comes in lower, you may be owed more."
     }
   ],
   "relatedTools": [],
   "howWeCalculate": {
-    "intro": "This health insurance premium calculator uses established formulas and current data to provide accurate estimates.",
+    "intro": "The calculator applies the same three pricing levers insurers and the ACA marketplace use on a real plan: an age-rating curve, a per-person family loading, and an income-based premium tax credit.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Your age is mapped onto the ACA's standard age-rating curve, which runs from a 1.0× multiplier at 21 up to roughly 3.0× at 64 — the rise is gradual through your 30s and 40s, then accelerates after about 50",
+      "Your plan tier sets the base rate's actuarial value — Bronze plans are priced to cover about 60% of an average enrollee's costs, Silver about 70%, Gold about 80%, and Platinum about 90% — so moving up a tier raises the premium but should lower what you'd pay out-of-pocket at the doctor",
+      "Family size adds a separately rated premium for each additional person on the policy, with the ACA capping the count at the three oldest dependent children",
+      "Your income is converted to a percentage of the Federal Poverty Level for your household size, which sets the premium tax credit subtracted from the sticker premium — the lower that percentage, the larger the credit"
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "This is a ballpark planning estimate, not an insurance quote. Real premiums depend on your exact insurer, ZIP code rating area, tobacco use, and plan filings with state regulators — none of which this calculator has access to. For a number you can actually enroll at, get quotes through the ACA marketplace (healthcare.gov or your state's exchange), your employer's benefits portal, or a licensed health insurance broker."
   },
   "whenToUse": {
-    "intro": "This health insurance premium calculator is designed for anyone who needs quick, reliable estimates.",
+    "intro": "Use this before you open the marketplace to compare real plans — as a budgeting starting point, not a replacement for actually comparing them.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received",
-      "When teaching or learning about the concepts behind these calculations"
+      "Open enrollment is approaching and you want a rough sense of your net premium before logging into the marketplace",
+      "Your income changed — a new job, a raise, reduced hours — and you want to see how that might shift your subsidy eligibility",
+      "You're deciding between metal tiers and want a sense of the premium gap between, say, a Silver and a Gold plan at your age",
+      "You're adding a spouse or child to your policy and want to estimate how much that adds to the monthly bill",
+      "You're budgeting for next year and need a placeholder number before open enrollment quotes are available"
     ]
   },
   "category": "insurance",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Health Insurance Premium Calculator?",
-        "body": "The Health Insurance Premium Calculator is a free online tool designed for individuals and families who need quick, accurate calculations in the insurance planning space. By entering your annual income, age, family size, you get instant results including estimated monthly premium, annual premium, estimated subsidy. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "What Goes Into an ACA Premium",
+        "body": "Behind the single number this calculator produces are three separate pricing mechanisms insurers use on real ACA marketplace plans. First, your age maps to a rating curve that federal rules cap at 3:1 — the oldest rated adult (64) can be charged at most three times what the youngest rated adult (21) pays for an identical plan, and that curve bends upward faster after age 50 than it does through your 20s and 30s. Second, your plan tier sets actuarial value: Bronze plans are priced to cover about 60% of an average enrollee's medical costs, Silver about 70%, Gold about 80%, and Platinum about 90%, so each step up trades a higher premium for lower deductibles and copays at the point of care. Third, family size adds a separately rated premium for every additional person on the policy — though the ACA caps the count of dependent children at three, so a fourth or fifth child doesn't add further cost once the cap is hit."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting estimated monthly premium right can make the difference between success and costly mistakes. In insurance planning, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by individuals and families worldwide, giving you confidence that your numbers are correct. Use it to choose the right coverage with precision and avoid common pitfalls that trip up beginners."
+        "title": "A Worked Example: $55,000 Income, Age 40, Family of 3, Silver Plan",
+        "body": "Take a 40-year-old earning $55,000 a year, covering a spouse and one child (family size 3), shopping for a Silver plan. Here's roughly how the math plays out, using illustrative national-average figures — not a quote for any specific insurer or state. Base rate: a 40-year-old's age factor sits around 1.3× the 21-year-old baseline, which on a typical Silver plan works out to a base premium near $460/month for that one person. Family loading: the spouse, a similar age, adds roughly $430/month at their own age-rated price, and the child is rated at a flat under-21 rate, adding around $180/month — stacking up to a household sticker premium near $1,070/month, or about $12,840/year, before any subsidy. Subsidy: $55,000 for a household of 3 works out to roughly 213% of the Federal Poverty Level (about $25,820 for a family of 3). At that income band, current rules expect the household to contribute somewhere around 2% to 2.5% of income toward the benchmark Silver plan — call it about $115/month, or $1,375/year. The premium tax credit covers the rest: roughly $1,070 − $115 ≈ $955/month in subsidy, or about $11,460/year. Net result: this family would be looking at something like $115/month out of pocket for Silver coverage against a $1,070/month sticker price — an illustrative estimate, since the actual benchmark plan, rating area, and insurer all move these figures up or down."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your annual income and need to find the right estimated monthly premium. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "What This Number Can't Account For",
+        "body": "Two things this calculator can't see: your exact ZIP code's rating area (premiums for the identical plan can differ by hundreds of dollars between two counties in the same state) and whether anyone on the policy uses tobacco, which can add a surcharge of up to 50% in most states and isn't offset by subsidies. Treat the figures above as a planning range for your budget, not a number you can enroll at. For a real premium, check healthcare.gov or your state's ACA marketplace, look at your employer's open enrollment materials if you have access to a workplace plan, or talk to a licensed health insurance broker who can run your exact household through current plan filings."
       }
     ]
   },
   "howToSteps": [
     {
       "title": "Enter Your Annual Income ($)",
-      "description": "Start by entering your annual income — this is the primary input for the calculation."
+      "description": "Use your expected total household income for the coverage year (wages, self-employment, etc.) — this is what gets compared against the Federal Poverty Level to size your subsidy, not just your current paycheck annualized."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: age, family size, plan tier. Each value refines the calculation for greater accuracy."
+      "title": "Enter Your Age",
+      "description": "The calculator applies the ACA's age-rating curve to this number. Expect a bigger jump in the base rate once you're past 50 than you saw moving through your 30s and 40s."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Enter Family Size and Pick a Plan Tier",
+      "description": "Family size adds a rated premium for each extra person on the policy (children beyond the third aren't separately rated). Plan tier sets the actuarial value — Bronze trades a lower premium for a higher deductible, Platinum does the reverse."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your estimated monthly premium, annual premium, estimated subsidy. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Calculate and Read the Breakdown",
+      "description": "Compare the estimated monthly premium against the subsidy figure — the gap between them is roughly what you'd actually pay each month before your deductible kicks in."
     }
   ],
   "tips": [
-    "Double-check your annual income before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both estimated monthly premium and annual premium — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to choose the right coverage.",
-    "If you're unsure about your plan tier, start with a conservative estimate and adjust from there."
+    "Age is typically priced as of your birthday within the plan year, not your age when you first enrolled — a birthday mid-year can bump your rate at renewal in most states.",
+    "Subsidies are based on your estimated income for the full year, not your current paycheck; if actual income comes in higher than projected, you may owe back part of the credit at tax time.",
+    "A Silver plan is the only tier eligible for cost-sharing reductions — extra discounts on deductibles and copays — if household income is under roughly 250% of the Federal Poverty Level. Bronze and Gold plans don't get this regardless of income.",
+    "Tobacco use can add a surcharge of up to 50% in most states, and that surcharge is not reduced by premium tax credits.",
+    "Adding a fourth or later child to a family policy doesn't add to the premium — the ACA only rates the three oldest dependent children under 21."
   ]
 }

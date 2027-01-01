@@ -14,31 +14,35 @@
   "jsonLdDescription": "Stock Market Drop 401k Calculator: See what today's market drop actually cost your retirement account. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Stock Market Drop 401k Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"balance401k\">401k/IRA Balance ($)</label>\n      <input type=\"number\" id=\"balance401k\" value=\"150000\" min=\"0\" step=\"5000\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"stockAllocation\">Stock Allocation (%)</label>\n      <input type=\"number\" id=\"stockAllocation\" value=\"80\" min=\"0\" max=\"100\" step=\"5\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"marketDrop\">Market Drop (%)</label>\n      <input type=\"number\" id=\"marketDrop\" value=\"3\" min=\"0.1\" max=\"50\" step=\"0.1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"yearsToRetirement\">Years to Retirement</label>\n      <input type=\"number\" id=\"yearsToRetirement\" value=\"25\" min=\"0\" max=\"45\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"monthlyContrib\">Monthly Contribution ($)</label>\n      <input type=\"number\" id=\"monthlyContrib\" value=\"500\" min=\"0\" step=\"50\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"avgReturn\">Expected Avg Return (%/yr)</label>\n      <input type=\"number\" id=\"avgReturn\" value=\"9\" min=\"4\" max=\"14\" step=\"0.5\" inputmode=\"decimal\">\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Today's Paper Loss</div>\n        <div class=\"result-value\" id=\"todayLoss\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Stock Portion Affected</div>\n        <div class=\"result-value\" id=\"actualExposure\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Historical Recovery Time</div>\n        <div class=\"result-value\" id=\"recoveryTime\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Impact at Retirement (if permanent)</div>\n        <div class=\"result-value\" id=\"futureImpact\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Projected Balance (with recovery)</div>\n        <div class=\"result-value\" id=\"withRecovery\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Perspective</div>\n        <div class=\"result-value\" id=\"perspective\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This stock market drop 401k calculator uses established formulas to provide accurate results.",
+    "intro": "This calculator runs your balance, allocation, and drop size through the same loss formula advisors use to separate “the market fell” from “your account fell,” then projects a straight-line recovery path using your contribution and return assumptions so you can see the dollar gap a crash leaves behind, not just the headline percentage.",
     "rules": [
-      "Today's Loss = 401k Balance x Stock Allocation % x Market Drop %",
-      "Future Impact = Lost Amount x (1 + Avg Return)^Years (compounding the loss forward)",
-      "Recovery times based on historical S&P 500 drawdown analysis",
-      "Days of Contributions = Today's Loss / (Monthly Contribution / 22 workdays)"
+      "Immediate Loss = 401k Balance × Stock Allocation % × Market Drop % — only the stock-allocated dollars participate in the decline",
+      "Compounded Opportunity Cost = Immediate Loss × (1 + Expected Return)^Years to Retirement — what the lost money would have grown into had the drop never happened",
+      "Recovery timelines are drawn from historical S&P 500 drawdown-to-new-high spans, not a prediction for this specific decline",
+      "Contribution Offset = Immediate Loss ÷ Monthly Contribution — how many months of new contributions it takes to replace the lost dollars, before any market growth"
     ],
-    "outro": "Results are estimates. Consult a professional for critical decisions."
+    "outro": "This tool produces an illustrative projection built on the return rate and timeline you enter — it is not a financial plan and is not financial advice. Real markets don't move in the smooth, straight lines this model assumes, the actual sequence of future returns will vary, and past recoveries (2008, 2020, or any other historical drawdown) don't guarantee how the next one plays out. If a drop has you questioning your allocation or your timeline to retirement, a fee-only financial advisor can stress-test your actual accounts, tax situation, and risk tolerance in a way a calculator can't."
   },
   "faq": [
     {
-      "question": "Should I sell when the market drops?",
-      "answer": "Almost never. Historically, the S&P 500 has recovered from every decline. Selling locks in losses and means you miss the recovery. Studies show the best market days often follow the worst days — missing just the 10 best days over 20 years can cut returns by 50%."
+      "question": "Does a 20% market drop mean I lost 20% of my 401k?",
+      "answer": "Only if you're 100% in stocks. The loss that actually hits your account is Stock Allocation % × Market Drop %. With a common 70% stock allocation, a 20% market drop costs about 14% of your total balance (0.70 × 0.20), not 20%. Check your plan's fund fact sheet for your real equity percentage — target-date funds list it directly, and it declines automatically as you get closer to retirement."
     },
     {
-      "question": "How long does the market take to recover?",
-      "answer": "Average recovery times: 5% drops recover in 1-2 months, 10% corrections in 4 months, 20% bear markets in 14 months, 30%+ crashes in 2-4 years. The S&P 500 has recovered from every historical decline, including the 2008 financial crisis and 2020 COVID crash."
+      "question": "Should I move my 401k to cash after a big drop?",
+      "answer": "Moving to cash after a drop locks in the loss and removes you from the recovery, which is usually the more expensive decision — not the drop itself. It converts a paper loss into a realized one and typically means re-entering the market later at a less favorable price. The real exception is if your time horizon genuinely changed, such as retiring in the next year or two; that's a reason to revisit your allocation going forward, not a reason to react to one specific drop."
     },
     {
-      "question": "Should I buy more when the market drops?",
-      "answer": "If you have a long time horizon (10+ years), buying during drops has historically been rewarding. Dollar-cost averaging through drops means you buy more shares at lower prices. However, never invest money you need in the short term."
+      "question": "Is a crash right before retirement worse than the same crash 20 years earlier?",
+      "answer": "Yes, substantially. Twenty years out, continued contributions buy shares at depressed prices and the balance has two decades of compounding left to recover. Right before or during retirement, you're typically withdrawing instead of contributing, which means selling shares at depressed prices — shrinking the share count permanently rather than adding to it. This is sequence of returns risk, and it's the main reason advisors often recommend reducing stock allocation in the 5–10 years before retirement specifically to blunt this effect."
     },
     {
-      "question": "How much can I lose in a 401k?",
-      "answer": "Your maximum loss depends on your asset allocation. A 100% stock portfolio could lose 30-50% in a severe crash. A 60/40 stock/bond mix typically limits losses to 15-25%. Diversification does not prevent losses but significantly reduces them."
+      "question": "How long do market drops actually take to recover, historically?",
+      "answer": "Based on past S&P 500 drawdowns: single-digit pullbacks (5–10%) have typically recovered within a few months, 20% bear markets have averaged roughly a year to eighteen months, and the largest declines (2008, 2000–2002) took two to four years to reach a new high. These are historical averages, not guarantees — every recovery has looked different, and some declines have taken far longer to recover in inflation-adjusted terms than in nominal terms."
+    },
+    {
+      "question": "Does this calculator predict what my balance will actually be at retirement?",
+      "answer": "No — it illustrates mechanics, not a forecast. It assumes your expected return applies evenly every single year, which real markets never do; actual returns arrive in an unpredictable sequence of up and down years that can produce a very different ending balance even with an identical long-run average. Use it to understand how allocation, time horizon, and contributions interact with each other, then build your real retirement plan with a financial advisor who can model a range of scenarios against your actual accounts."
     }
   ],
   "relatedTools": [
@@ -46,17 +50,62 @@
     "jobs-report-rate-impact-calculator"
   ],
   "category": "finance",
-  "lastUpdated": "2026-03-12",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Stock Market Drop 401k Calculator?",
-        "body": "The Stock Market Drop 401k Calculator helps you plan for a secure retirement by understanding exactly where you stand today. Instead of guessing or spending hours on manual calculations, get accurate results in seconds. Enter your details above and let the calculator do the work."
+        "title": "What a Market Drop Actually Subtracts From Your Balance",
+        "body": "A headline that says the market fell 25% doesn't mean your 401k fell 25%. It means the stock-allocated slice of your account fell 25% — the bond, cash, and stable-value portions inside most target-date and balanced funds don't move with the S&P 500 at all. The real math is Balance × Stock Allocation % × Drop % per dollar. On a $150,000 balance with an 80% stock allocation, a 25% market decline removes $150,000 × 0.80 × 0.25 = $30,000, dropping the balance to $120,000 — a 20% hit to the total account, not 25%. Flip the allocation to 40% stocks and the same 25% crash only removes $15,000. Asset allocation, not market behavior, is the variable you actually control, and it's the single biggest lever on how much a given drop costs you in dollar terms."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Market conditions affect your financial security in ways that are hard to quantify without running the actual numbers. This calculator helps you see concrete outcomes based on different scenarios so you can make decisions based on data rather than anxiety or optimism."
+        "title": "Sequence of Returns Risk: Same Crash, Very Different Outcome",
+        "body": "A 25% drop hitting a 35-year-old with 20 years left to contribute is a different financial event than the identical drop hitting someone who retires next year. During accumulation, a falling market means every paycheck's contribution buys more shares at a lower price — the same $500 monthly contribution that bought fewer shares in January buys noticeably more after a 25% decline, so part of the recovery is subsidized by your own ongoing buying. In retirement, that mechanic reverses: withdrawals force the sale of shares at depressed prices, permanently shrinking the share count left to recover, which is why the same percentage drop can do lasting damage to a retiree's balance but barely dent a 20-year accumulator's. This calculator's horizon and contribution inputs exist specifically to separate those two situations — the number that matters isn't the size of the drop, it's how many years of buying or selling happen around it."
       }
     ]
-  }
+  },
+  "howWeCalculate": {
+    "intro": "The calculator separates what already happened (the paper loss) from what might happen next (the projected path to retirement), working through the inputs in order.",
+    "steps": [
+      "Immediate loss: Balance × Stock Allocation % × Market Drop %. Example: a $150,000 balance with 80% in stocks hit by a 25% drop loses $150,000 × 0.80 × 0.25 = $30,000, leaving a post-drop balance of $120,000 — a 20% hit to the total account, not the full 25%.",
+      "Forward projection: the post-drop balance and your monthly contribution are compounded at your expected return for the years remaining. At 7%/yr for 20 years, $120,000 on its own grows to roughly $464,000, and $500/month in new contributions adds about $260,000 more — landing near $725,000 by retirement.",
+      "Cost of the crash: run the same projection without the drop (starting from the full $150,000 instead of $120,000) and the balance lands near $841,000 — about $116,000 higher. That $116,000 gap is just the original $30,000 loss compounded forward at 7% for 20 years; the $500/month contributions kept building wealth in parallel the whole time, but they didn't erase what the drop cost, they ran alongside it.",
+      "Contribution offset: Immediate Loss ÷ Monthly Contribution shows how many months of new contributions, at today's dollar amount and before any growth, it would take to replace the lost balance — useful context for how recoverable a given drop is on your current savings rate alone."
+    ],
+    "disclaimer": "These figures assume a constant annual return applied evenly every single year, which real markets never do. Treat the projected balance as an illustration of compounding mechanics, not a forecast, and revisit your actual allocation with a licensed advisor rather than this page."
+  },
+  "whenToUse": {
+    "intro": "This calculator is most useful right after a specific drop, when you want to turn a scary headline into an actual dollar number for your own account.",
+    "scenarios": [
+      "After a down day or down week, to convert the index's percentage drop into what your specific allocation actually lost in dollars",
+      "Before changing your contribution elections or allocation mix, to see whether a recent drop is large enough to justify a real planning conversation",
+      "When you're within 5–10 years of retirement and want to understand how much less room you have to recover compared to someone earlier in accumulation",
+      "When deciding whether to pause, maintain, or increase contributions during a downturn, by seeing how much those dollars could rebuild over your remaining horizon",
+      "When explaining market volatility to a partner or family member who's anxious about a retirement account balance"
+    ]
+  },
+  "tips": [
+    "Separate the allocation math from the news: a 20% market correction only costs you 20% × your stock allocation, not 20% of the whole account.",
+    "Re-run the numbers at 0% stocks and at 100% stocks for the same drop size to see the full range of outcomes — allocation usually changes the answer more than the drop itself does.",
+    "If you're more than 10 years from retirement, weigh the projected balance more heavily than the immediate loss — continued contributions at depressed prices do real work over that horizon.",
+    "If you're within a few years of retirement, weigh the immediate loss more heavily than the projection — there's less time left for contributions and growth to offset it.",
+    "Use a conservative expected-return figure rather than your best recent year; the long-run S&P 500 average is closer to 10% nominal before inflation, 6–7% after it, and this model compounds whatever rate you enter every year without variation."
+  ],
+  "howToSteps": [
+    {
+      "title": "Enter Your Current Balance and Allocation",
+      "description": "Start with your 401k or IRA balance and the percentage currently invested in stocks. If it's a target-date fund, check the fund's fact sheet for its current equity percentage — that number shifts lower automatically as you age."
+    },
+    {
+      "title": "Enter the Market Drop You're Reacting To",
+      "description": "Use the index's actual percentage decline for the period you're measuring — a single day, a week, or a full correction — not your own account's change, since the calculator derives that for you from your allocation."
+    },
+    {
+      "title": "Add Your Timeline and Contribution Rate",
+      "description": "Years to retirement and monthly contribution amount drive the recovery projection; these two inputs are what separate a near-term retiree's exposure from a long-horizon saver's."
+    },
+    {
+      "title": "Review the Four Results",
+      "description": "Today's paper loss and the stock portion affected show what happened right now; the projected balance and recovery estimate show what a straight-line path back could look like given your contributions and return assumption."
+    }
+  ]
 }

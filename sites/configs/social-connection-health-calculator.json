@@ -14,100 +14,104 @@
   "jsonLdDescription": "Social Connection Score Calculator: Assess your social health and connection quality. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Social Connection Score Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"closeRelationships\">Close Relationships</label>\n      <input type=\"number\" id=\"closeRelationships\" value=\"undefined\" min=\"0\" max=\"20\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"weeklyInteractions\">Meaningful Interactions per Week</label>\n      <input type=\"number\" id=\"weeklyInteractions\" value=\"undefined\" min=\"0\" max=\"30\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"belongingScore\">Sense of Belonging (1-10)</label>\n      <input type=\"number\" id=\"belongingScore\" value=\"undefined\" min=\"1\" max=\"10\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"loneliness\">Loneliness Frequency</label>\n      <select id=\"loneliness\"><option value=\"Rarely\" selected>Rarely</option><option value=\"Sometimes\">Sometimes</option><option value=\"Often\">Often</option><option value=\"Always\">Always</option><option value=\"loneliness\">loneliness</option></select>\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Social Health Score</div>\n        <div class=\"result-value\" id=\"score\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Assessment</div>\n        <div class=\"result-value\" id=\"assessment\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This social connection score calculator uses established formulas to provide accurate results.",
+    "intro": "This calculator doesn't just add your four answers together. Each input is converted into a capped sub-score out of 25 points before the four are summed, so one unusually high input — say, a large number of casual acquaintances — can't offset a thin inner circle or frequent loneliness. The math is built to surface imbalance, not to reward volume.",
     "rules": [
       {
-        "name": "Social Score",
-        "formula": "Score = Relationships + Interactions + Belonging + Loneliness factors",
-        "explanation": "Four-component social health assessment."
+        "name": "Composite Social Connection Score",
+        "formula": "Score = min(Close,5)÷5×25 + min(Interactions,10)÷10×25 + (Belonging÷10)×25 + LonelinessPoints — where LonelinessPoints = 25 (Rarely), 16 (Sometimes), 8 (Often), or 0 (Always)",
+        "explanation": "Each of the four inputs is capped and normalized to its own 25-point sub-score before summing. Close relationships and weekly interactions are capped (at 5 and 10 respectively) because research on relationship size shows diminishing returns past a small inner circle — so the 0-100 total reflects balance across relationships, contact frequency, belonging, and loneliness, rather than letting one strong input carry the score."
       }
     ],
-    "outro": "Results are estimates based on standard formulas. Verify with current local data for your specific situation."
+    "outro": "This is a self-reflection exercise, not a clinical screening instrument — it can't diagnose loneliness, depression, or any mental health condition, and a low number today doesn't mean something is wrong with you. If loneliness has been sitting heavy for weeks rather than days, or starts to feel overwhelming, it's reasonable to mention it to a doctor or counselor, or to call or text 988 (in the US). That line exists for exactly this kind of conversation, not only for crises."
   },
   "faq": [
     {
-      "question": "Why does social connection matter?",
-      "answer": "Strong social ties reduce mortality risk by 50%, comparable to quitting smoking."
+      "question": "Why doesn't having more acquaintances raise my score much?",
+      "answer": "Because the calculator caps the close-relationships input at 5 before scoring. That matches Dunbar's layered model of relationships, where the innermost circle of confidants is small — roughly 3 to 5 people — regardless of how large someone's wider network of 50 or 150 looser contacts is. Padding your answer with casual contacts won't move the number much; the calculator is built around the inner circle, not the whole network."
     },
     {
-      "question": "How many close relationships do I need?",
-      "answer": "Research suggests 3-5 close relationships is optimal for mental health."
+      "question": "Why does loneliness frequency count for so much of the score?",
+      "answer": "Of the four inputs, it's the one most directly describing subjective experience rather than a countable fact, and it swings the composite across a 25-point range — from Rarely down to Always. In practice, someone with a reasonable number of relationships who still feels lonely often is a real signal worth attention, and the weighting reflects that."
     },
     {
-      "question": "Is the Social Connection Score Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "Is a low score a sign I have a mental health problem?",
+      "answer": "No. This is a self-reflection tool, not a diagnostic or clinical screening instrument, and it isn't built to identify depression, anxiety, or loneliness as a clinical condition. A low score describes your current social inputs, nothing more. If it's been persistently low and it's starting to feel heavy, it's worth mentioning to a doctor or counselor, or contacting a support line such as 988 in the US."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard mental health and wellness formulas trusted by individuals seeking balance. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "Why does contact frequency matter more than relationship count in this scoring?",
+      "answer": "Because that's roughly what the underlying research supports: a handful of relationships you rarely actually use for contact tends to correlate less with wellbeing than fewer relationships used often. The calculator reflects that by capping the relationship count low (at 5) while giving interaction frequency and loneliness frequency comparable weight in the total."
     },
     {
-      "question": "What close relationships should I enter?",
-      "answer": "Enter the most accurate close relationships value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "Should introverts expect to score lower than extroverts?",
+      "answer": "Not necessarily. The inputs measure connection and belonging, not sociability or time spent around people. Someone with 3 close relationships, a handful of meaningful interactions a week, and a high belonging score can score well above someone with a much larger but shallower network — the composite rewards depth, not extroversion."
+    },
+    {
+      "question": "How often should I recalculate my score?",
+      "answer": "Monthly, or after a deliberate change — one added weekly call, joining a group, moving — is usually more informative than recalculating daily or weekly, since an input like meaningful interactions can swing with an ordinary busy or quiet week."
     }
   ],
   "relatedTools": [],
   "howWeCalculate": {
-    "intro": "This social connection score calculator uses established formulas and current data to provide accurate estimates.",
+    "intro": "The calculator runs entirely in your browser: nothing you type is sent anywhere. Behind the single Calculate button, four separate sub-scores are computed and added together to produce the 0-100 total.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Enter close relationships, meaningful interactions per week, belonging score, and loneliness frequency exactly as they feel true right now — there's no 'correct' baseline to match",
+      "The calculator caps close relationships at 5 and interactions at 10 before scoring, in line with research showing diminishing returns past a small inner circle and a handful of regular contacts",
+      "Belonging (1-10) and loneliness frequency are each converted into their own 25-point sub-score on the same 0-100 scale as the other two inputs",
+      "The four sub-scores are summed into a single composite between 0 and 100, shown instantly with no page reload or data sent to a server"
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "This composite is a self-reflection aid built from commonly studied correlates of social wellbeing, not a validated clinical instrument such as the UCLA Loneliness Scale administered by a professional. Use it to notice patterns over time, not to self-diagnose."
   },
   "whenToUse": {
-    "intro": "This social connection score calculator is designed for anyone who needs quick, reliable estimates.",
+    "intro": "This tool is most useful as a periodic check-in rather than a one-time verdict.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received",
-      "When teaching or learning about the concepts behind these calculations"
+      "You've changed jobs, moved cities, ended a relationship, or become a new parent — all common triggers for a shrinking social circle that's easy to miss day to day",
+      "You want to track whether effort you're putting into relationships (texting more, scheduling regular calls, joining a group) is actually showing up in your numbers after a few months",
+      "You feel generally fine but want a reality check on whether your actual weekly contact matches how connected you assume you are",
+      "You're supporting someone else — an aging parent, a remote-working friend, a teenager — and want a concrete, low-pressure way to start a conversation about their connection habits",
+      "You're curious how changing one input, say doubling meaningful interactions without adding new relationships, shifts the overall score, to see where your own leverage actually is"
     ]
   },
   "category": "mental-health",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Social Connection Score Calculator?",
-        "body": "The Social Connection Score Calculator is a free online tool designed for individuals seeking balance who need quick, accurate calculations in the mental health and wellness space. By entering your close relationships, meaningful interactions per week, sense of belonging, you get instant results including social health score, assessment. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "What the Social Connection Health Calculator Actually Measures",
+        "body": "This calculator turns four self-reported inputs — close relationships, meaningful interactions per week, a 1-10 sense of belonging, and how often you feel lonely — into a single 0-100 composite. The close-relationships field is deliberately capped low in the scoring logic, because the relevant research says a small number there is normal, not a warning sign. Robin Dunbar's layered model of social networks describes concentric circles of roughly 3 to 5 intimate confidants, about 15 close friends, roughly 50 regular contacts, and an outer limit near 150 relationships a person can realistically sustain at all. Most people's honest 'close relationships' answer sits in that innermost 3-5 band, not in the dozens, so the calculator treats anything at or above 5 as a full score on that component rather than rewarding an ever-larger headcount."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting social health score right can make the difference between success and costly mistakes. In mental health and wellness, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by individuals seeking balance worldwide, giving you confidence that your numbers are correct. Use it to support your mental well-being with precision and avoid common pitfalls that trip up beginners."
+        "title": "Why This Isn't Just a Feelings Check",
+        "body": "In 2023 the U.S. Surgeon General published an advisory, 'Our Epidemic of Loneliness and Isolation,' that framed chronic loneliness as a public-health concern with an effect size researchers have described as comparable in magnitude to some well-established risk factors, including smoking. That comparison is why this tool exists as more than a curiosity: persistently low scores on connection measures track with real, measurable health outcomes, not just a rough week. None of that makes a single number diagnostic — it's a snapshot, not a medical assessment — but it's also not nothing, which is part of why the advisory treated social disconnection as a population-level concern rather than a private inconvenience."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your close relationships and need to find the right social health score. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "A Worked Example: What a 36 Looks Like Next to a 74",
+        "body": "Take someone who reports 2 close relationships, 3 meaningful interactions a week, a belonging score of 4 out of 10, and says they feel lonely 'Often.' Run the calculator's logic by hand: the relationship component scores 2÷5×25 ≈ 10 points out of a possible 25, the interaction component scores 3÷10×25 = 7.5, the belonging component scores 4÷10×25 = 10, and 'Often' on the loneliness scale contributes 8 of a possible 25. Add those — 10 + 7.5 + 10 + 8 — and the composite lands at 35.5, rounding to 36. That's a profile worth paying attention to, because every single component sits below its midpoint; that's a different, more concerning pattern than one weak input dragging down three strong ones. Now compare someone with 4 close relationships, 8 meaningful interactions a week, a belonging score of 7, and 'Sometimes' for loneliness: 4÷5×25 = 20, 8÷10×25 = 20, 7÷10×25 = 17.5, and 'Sometimes' contributes 16, totaling 73.5, which rounds to 74 — more than double the first score, even though the relationship count only moved from 2 to 4. The biggest driver of that jump wasn't having more friends on paper; it was nearly tripling how often those relationships were actually used, from 3 interactions a week to 8, with belonging and loneliness answers moving in step. That pattern matches a broad finding in social-connection research: frequency and quality of contact tend to predict wellbeing better than the raw number of people you know."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Close Relationships",
-      "description": "Start by entering your close relationships — this is the primary input for the calculation."
+      "title": "Count Your Close Relationships",
+      "description": "Count people you could call at 2 a.m. with a real problem, not your full contact list or social media following — most people land somewhere between 1 and 5."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: meaningful interactions per week, sense of belonging, loneliness frequency. Each value refines the calculation for greater accuracy."
+      "title": "Estimate Meaningful Interactions per Week",
+      "description": "Tally conversations with actual substance from the past seven days — calls, visits, texts with real back-and-forth — leaving out passive scrolling or one-word replies."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Rate Your Sense of Belonging",
+      "description": "Pick a gut-level 1-10 for how connected you feel to the people or groups around you right now, not how connected you think you're supposed to feel."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your social health score, assessment. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Select Loneliness Frequency and Calculate",
+      "description": "Choose Rarely, Sometimes, Often, or Always based on the past few weeks, then press Calculate to see your composite score and how the four inputs combined to produce it."
     }
   ],
   "tips": [
-    "Double-check your close relationships before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both social health score and assessment — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to support your mental well-being.",
-    "If you're unsure about your loneliness frequency, start with a conservative estimate and adjust from there."
+    "Count 'meaningful interactions' as exchanges with real back-and-forth — a text that got an actual reply, a call, a shared meal — not every notification or like you received that week.",
+    "If your close-relationships number feels low, remember the calculator caps that input at 5 for scoring purposes; Dunbar's research puts the typical inner circle at roughly 3 to 5 people, so a small number isn't itself a warning sign.",
+    "Run the calculator again after a deliberate change — one added weekly call, one recurring plan with a friend — rather than after a single unusually good or bad week, to see a trend instead of noise.",
+    "A high belonging score paired with a low interaction count, or the reverse, is worth noticing on its own: the mismatch usually means the relationships are there but the contact rhythm has slipped, or vice versa.",
+    "Treat 'Often' or 'Always' on loneliness frequency as the input worth acting on first — it moves the composite more than any single relationship or interaction change, whether that's reaching out to one person this week or talking to someone about it."
   ]
 }

@@ -14,36 +14,41 @@
   "jsonLdDescription": "Smart Contract Gas Cost Calculator: Estimate deployment and interaction gas costs for smart contracts. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Smart Contract Gas Cost Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"contractSize\">Contract Size (bytes)</label>\n      <input type=\"number\" id=\"contractSize\" value=\"undefined\" min=\"100\" max=\"50000\" step=\"100\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"functions\">Avg Functions Called/Day</label>\n      <input type=\"number\" id=\"functions\" value=\"undefined\" min=\"1\" max=\"10000\" step=\"1\" inputmode=\"decimal\">\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"gasPrice\">Gas Price (Gwei)</label>\n      <input type=\"number\" id=\"gasPrice\" value=\"undefined\" min=\"1\" max=\"500\" step=\"1\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"ethPrice\">ETH Price (USD)</label>\n      <input type=\"number\" id=\"ethPrice\" value=\"undefined\" min=\"100\" max=\"20000\" step=\"50\" inputmode=\"decimal\">\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Deployment Gas</div>\n        <div class=\"result-value\" id=\"deployGas\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Deployment Cost</div>\n        <div class=\"result-value\" id=\"deployCost\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Daily Interaction Cost</div>\n        <div class=\"result-value\" id=\"dailyInteractionCost\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Monthly Interaction Cost</div>\n        <div class=\"result-value\" id=\"monthlyCost\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This smart contract gas cost calculator uses established formulas to provide accurate results.",
+    "intro": "This tool splits gas cost into two separate problems: the one-time cost of putting your bytecode on-chain, and the recurring cost of people calling its functions afterward. Both end in the same gas → gwei → ETH → USD conversion, but the gas-unit estimates behind each come from different EVM mechanics, covered in the rules below.",
     "rules": [
       {
-        "name": "Gas Cost",
-        "formula": "Cost (USD) = Gas Units x Gas Price (Gwei) / 1e9 x ETH Price",
-        "explanation": "Convert gas units to ETH using the gas price, then multiply by the current ETH/USD exchange rate."
+        "name": "Deployment Gas",
+        "formula": "Deployment Gas ≈ 21,000 + (Contract Size in bytes × ~200) + calldata cost (16 gas/non-zero byte, 4 gas/zero byte)",
+        "explanation": "Every transaction pays a flat 21,000 gas just to be included in a block. Persisting your compiled bytecode on-chain costs roughly 200 gas per byte on top of that, and sending the creation bytecode itself as calldata adds 16 gas for every non-zero byte and 4 gas for every zero byte — which is why byte-for-byte contract size is the single biggest driver of deployment cost."
+      },
+      {
+        "name": "Interaction Cost (USD)",
+        "formula": "Cost (USD) = Gas Units × Gas Price (gwei) × 10⁻⁹ × ETH Price",
+        "explanation": "Gas units depend entirely on what the function does — a storage read (SLOAD) runs around 2,100 gas, while a storage write to a slot that's never been used (SSTORE) can run 20,000 gas or more. Multiply the gas units by the gas price (converting gwei to ETH) and then by the ETH/USD rate to land on a dollar figure per call."
       }
     ],
-    "outro": "Cryptocurrency markets are highly volatile. Past performance does not guarantee future results."
+    "outro": "Gas price and ETH price are both volatile inputs — gas price can jump 5-10× in an hour during a popular mint or an oracle update storm, and ETH price moves with the broader crypto market. Treat every figure here as a planning estimate for budgeting, not a live quote, and pull both numbers from a live gas tracker immediately before you actually submit a deployment or a transaction carrying real funds."
   },
   "faq": [
     {
-      "question": "How much does it cost to deploy a smart contract?",
-      "answer": "Deployment costs depend on contract size and gas prices. A typical ERC-20 token contract costs $50-$500 at moderate gas prices."
+      "question": "Why does writing to storage cost so much more than reading it?",
+      "answer": "Every Ethereum node has to permanently update its state trie when a contract writes to storage (SSTORE), and that change gets replicated and stored forever across thousands of nodes. A read (SLOAD) just looks up existing data without changing global state, so it's priced far lower — roughly 2,100 gas versus up to 20,000 gas for a first-time write to a previously untouched storage slot, or around 5,000 gas for updating a slot that already holds a non-zero value."
     },
     {
-      "question": "How can I reduce smart contract gas costs?",
-      "answer": "Optimize storage usage, use events instead of storage where possible, batch operations, and consider Layer 2 solutions like Arbitrum or Optimism."
+      "question": "Why do two contracts with nearly identical bytecode size sometimes deploy for different gas amounts?",
+      "answer": "Bytecode size is a strong approximation, not an exact match. Constructor logic that writes to storage during deployment, the exact ratio of non-zero to zero bytes in the creation calldata, and compiler optimizer settings (via solc's --optimize and runs flags) can all shift the real number even between contracts that are nearly the same size."
     },
     {
-      "question": "Is the Smart Contract Gas Cost Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "Should I trust this number over an actual testnet deployment?",
+      "answer": "No. Use this calculator for early budgeting and for comparing design or chain choices, then get a real number from a testnet deployment or a gas report from Foundry (forge test --gas-report) or Hardhat before committing real ETH on mainnet — those reflect your actual compiled bytecode and constructor arguments, not an estimate."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard practical calculation formulas trusted by users. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "Does this account for EIP-1559's base fee and priority fee split?",
+      "answer": "Not as two separate fields — the Gas Price input here represents your total effective gas price (base fee plus tip), which is how most gas trackers display it by default. If you want to model a specific priority fee on top of a given base fee, add the tip to the base fee yourself before entering the total."
     },
     {
-      "question": "What contract size should I enter?",
-      "answer": "Enter the most accurate contract size value you have available. If you're estimating, use a conservative figure. You can always run the calculator again with different values to see how changes affect the results."
+      "question": "Why is my daily interaction cost higher than I expected?",
+      "answer": "Almost always storage writes. Check whether functions your users call frequently are writing to state on every single call, even when the value hasn't actually changed — a function that re-writes an identical value is still paying full SSTORE price for information the chain already has."
     }
   ],
   "relatedTools": [
@@ -51,66 +56,66 @@
     "blockchain-transaction-fee-calculator"
   ],
   "howWeCalculate": {
-    "intro": "This smart contract gas cost calculator uses established formulas and current data to provide accurate estimates.",
+    "intro": "The calculator runs the deployment formula once against your contract size, then runs the interaction formula against your average daily function calls, gas price, and ETH price — multiplying the daily interaction figure by 30 to project a monthly operating cost.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Enter your compiled bytecode size in bytes — found in your build artifacts (the 'bytecode' field in a Hardhat or Foundry build output, or the result of running solc --bin directly), not your Solidity source file size.",
+      "Estimate your average function calls per day from expected usage, or check a comparable live contract on Etherscan for a reference transaction count.",
+      "Deployment gas and per-call gas figures are applied as engineering approximations — the deployment bill is calculated once, while the interaction cost is calculated per call and then summed across your daily average.",
+      "Review the Deployment Gas/Cost pair against the Daily/Monthly Interaction Cost pair separately, since one is a one-time expense and the other is an ongoing one."
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "Deployment gas and per-call gas figures are approximations based on typical EVM opcode costs, not output from Solidity's own gas estimator — your actual numbers depend on your specific bytecode, compiler optimizer settings, and the exact contract state at call time. Gas price and ETH price are both highly volatile; confirm both against a live gas tracker before deploying or sending a transaction with real funds."
   },
   "whenToUse": {
-    "intro": "This smart contract gas cost calculator is designed for anyone who needs quick, reliable estimates.",
+    "intro": "This tool fits the budgeting and comparison stage of smart contract development — after you have a compiled contract, or a solid estimate of its size, but before you're paying real gas on mainnet.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received",
-      "When teaching or learning about the concepts behind these calculations"
+      "Before a mainnet deployment, to budget how much ETH needs to sit in the deployer wallet ahead of time.",
+      "When comparing Ethereum mainnet against an L2 like Arbitrum or Optimism, where gas prices typically run a small fraction of mainnet's.",
+      "When deciding whether a gas-optimization refactor — packing struct fields, caching repeated storage reads, switching a mapping to calldata — is worth the engineering time, by comparing before/after gas estimates.",
+      "When forecasting the ongoing operating cost of a contract that sees regular interaction, such as a DAO treasury, a vesting contract, or a recurring-payment system.",
+      "When explaining to a non-technical stakeholder why a feature that writes to storage on every call costs measurably more to run than a read-only one."
     ]
   },
   "category": "blockchain",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Smart Contract Gas Cost Calculator?",
-        "body": "The Smart Contract Gas Cost Calculator is a free online tool designed for users who need quick, accurate calculations in the practical calculation space. By entering your contract size, avg functions called/day, gas price, you get instant results including deployment gas, deployment cost, daily interaction cost. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "What This Calculator Actually Computes",
+        "body": "Four numbers come out of this tool: Deployment Gas, Deployment Cost, Daily Interaction Cost, and Monthly Interaction Cost. The first pair covers what it costs to put your compiled bytecode on-chain once. The second pair estimates the ongoing cost of people calling the contract's functions, averaged per day and projected across a 30-day month. Contract Size should be the length of your compiled bytecode — the output of solc --bin or the 'bytecode' field in a Hardhat/Foundry build artifact — not the size of your Solidity source file, since bytecode length is what the EVM actually stores and charges rent-like deployment gas for. Avg Functions Called/Day is a rough average across every function your contract exposes; a DEX router might see thousands of swap calls a day while a simple registry might see a handful, so use whatever throughput you expect at launch rather than a single worst-case guess."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting deployment gas right can make the difference between success and costly mistakes. In practical calculation, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by users worldwide, giving you confidence that your numbers are correct. Use it to get accurate results with precision and avoid common pitfalls that trip up beginners."
+        "title": "The Gas Mechanics Behind the Numbers — A Full Worked Example",
+        "body": "Every Ethereum transaction pays a flat 21,000 gas just to be included in a block, before a single opcode executes. Deploying a contract adds to that baseline: the EVM charges roughly 200 gas for every byte of bytecode that ends up stored on-chain, plus a calldata cost for transmitting the creation bytecode itself — 16 gas per non-zero byte, 4 gas per zero byte. Function calls vary by what they touch: reading from storage (SLOAD) costs around 2,100 gas, while writing to storage (SSTORE) is where the real expense lives — a first-time write to a previously untouched slot runs roughly 20,000 gas, while updating a slot that already holds a non-zero value costs closer to 5,000 gas. Converting any of this to dollars means walking gas units → gwei → ETH → USD, where one gwei equals 10⁻⁹ ETH, so Cost (ETH) = Gas Units × Gas Price (gwei) × 10⁻⁹, and Cost (USD) = Cost (ETH) × ETH Price. Here's the full example: a contract gets 3 function calls a day — one call writes to a previously untouched storage slot (≈50,000 gas total, including the SSTORE and surrounding logic) and two are cheaper read-and-update calls (≈30,000 gas each) — at a gas price of 25 gwei with ETH at $3,000. Call 1: 50,000 gas × 25 gwei × 10⁻⁹ = 0.00125 ETH, × $3,000 = $3.75. Call 2: 30,000 gas × 25 gwei × 10⁻⁹ = 0.00075 ETH, × $3,000 = $2.25. Call 3: same as Call 2 = $2.25. That's 110,000 gas units total for the day, 0.00275 ETH, and $8.25/day — or about $247.50 projected across a 30-day month, separate from the one-time deployment bill."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your contract size and need to find the right deployment gas. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "Why These Numbers Move — and When to Double-Check Them",
+        "body": "Gas price and ETH price are the two most volatile inputs here, and they rarely move independently — network congestion that spikes gas price often lands during the same market swings that are also moving ETH price, so a bad moment can hit a deployment budget from both directions at once. This calculator is built to give a planning estimate for budgeting and for comparing scenarios against each other, not a live quote you can deploy against blindly. Before an actual mainnet deployment, pull the current gas price from a live tracker such as Etherscan's Gas Tracker, re-check the ETH/USD rate, and re-run the numbers — a contract that looks like an $8-a-day operating cost at 25 gwei can look very different at 150 gwei during a congested network moment."
       }
     ]
   },
   "howToSteps": [
     {
       "title": "Enter Your Contract Size (bytes)",
-      "description": "Start by entering your contract size — this is the primary input for the calculation."
+      "description": "Use your compiled bytecode length, not your Solidity source file size — find it in your build output (Hardhat, Foundry, and Remix all expose it) or run solc --bin directly against your contract."
     },
     {
-      "title": "Fill In Additional Details",
-      "description": "Complete the remaining fields: avg functions called/day, gas price, eth price. Each value refines the calculation for greater accuracy."
+      "title": "Estimate Avg Functions Called/Day",
+      "description": "Base this on expected usage: a high-traffic DEX, game, or marketplace contract sees far more calls per day than a one-off registry or a low-volume governance vote. Check a comparable live contract on Etherscan if you need a reference point."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Set Gas Price (Gwei)",
+      "description": "Pull a current figure from a live gas tracker for a realistic baseline, or deliberately test a high value to see your worst-case cost during network congestion."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your deployment gas, deployment cost, daily interaction cost. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Set ETH Price (USD) and Review Results",
+      "description": "Enter the current ETH/USD rate, then compare Deployment Cost (a one-time expense) against Daily and Monthly Interaction Cost (an ongoing expense) — they answer two different budgeting questions."
     }
   ],
   "tips": [
-    "Double-check your contract size before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both deployment gas and deployment cost — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to get accurate results.",
-    "If you're unsure about your eth price, start with a conservative estimate and adjust from there."
+    "Storage writes (SSTORE) dominate interaction costs far more than computation does — if your daily cost estimate looks high, check how many storage slots each function call touches before optimizing anything else.",
+    "A first-time write to a storage slot (~20,000 gas) costs roughly 4× more than updating an already-initialized slot (~5,000 gas) — initializing variables at deployment time instead of lazily on first use shifts that cost to a one-time event instead of paying it repeatedly.",
+    "Gas price on mainnet can swing from single-digit gwei late at night to well over 100 gwei during a popular mint — run this calculator at both a low and a high gas-price scenario to see a realistic cost range, not just one snapshot.",
+    "Contract size scales deployment cost roughly linearly — removing unused imports, consolidating redundant functions, and enabling the Solidity optimizer can meaningfully shrink deployed bytecode and the one-time deployment bill.",
+    "Treat the ETH Price field as a stress test, not a prediction — re-run the numbers at a price 30-40% above and below the current rate to see how much of your operating budget depends on market conditions outside your control."
   ]
 }

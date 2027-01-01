@@ -14,34 +14,34 @@
   "jsonLdDescription": "Sea Level Rise Calculator: Estimate flood risk from projected sea level rise. Enter your values for instant results.",
   "calculatorHTML": "<div class=\"calc-card\">\n  <h2>Sea Level Rise Calculator</h2>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px\">\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"elevation\">Property Elevation (feet above sea level)</label>\n      <input type=\"number\" id=\"elevation\" value=\"10\" inputmode=\"decimal\">\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"scenario\">Climate Scenario</label>\n      <select id=\"scenario\"><option value=\"low\">Low Emissions (1 ft by 2100)</option><option value=\"moderate\" selected>Moderate (2 ft by 2100)</option><option value=\"high\">High Emissions (4 ft by 2100)</option><option value=\"extreme\">Extreme (6+ ft by 2100)</option></select>\n    </div>\n    <div class=\"input-group\" style=\"margin-bottom:0\">\n      <label for=\"yearTarget\">Target Year</label>\n      <input type=\"number\" id=\"yearTarget\" value=\"2060\" min=\"2030\" max=\"2100\" inputmode=\"decimal\">\n    </div>\n  </div>\n\n  <button type=\"button\" class=\"convert-btn\" id=\"calcBtn\">Calculate</button>\n\n  <div class=\"result\" id=\"result\" role=\"status\" aria-live=\"polite\">\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Projected Rise by Target Year</div>\n        <div class=\"result-value\" id=\"projectedRise\">—</div>\n      </div>\n      <div class=\"result-item\">\n        <div class=\"result-label\">Safety Margin</div>\n        <div class=\"result-value\" id=\"margin\">—</div>\n      </div>\n    </div>\n    <div class=\"result-row\">\n      <div class=\"result-item\">\n        <div class=\"result-label\">Risk Level</div>\n        <div class=\"result-value\" id=\"riskLevel\">—</div>\n      </div>\n    </div>\n    <div class=\"result-tip\" id=\"resultTip\"></div>\n  </div>\n</div>",
   "howItWorks": {
-    "intro": "This sea level rise calculator uses established formulas to provide accurate results.",
+    "intro": "This calculator checks one specific thing: whether a property's elevation today will still sit above projected mean sea level at a future year you choose, under a given emissions scenario. It doesn't model storm-surge flooding, property value loss, or regional infrastructure costs — the output is a single number, the margin in feet (positive or negative) between your property's elevation and the projected baseline for that year.",
     "rules": [
-      "Rise projection scaled linearly from 2020 baseline to 2100 target",
-      "NOAA scenarios: Low (1ft), Intermediate (2ft), High (4ft), Extreme (6.5ft) by 2100",
-      "Storm surge adds 3-15+ feet on top of sea level during hurricanes"
+      "Projected rise is interpolated between published milestone years (2030, 2050, 2070, 2100) for the selected scenario, not a straight line from today — the rate itself accelerates over time, especially under higher-emissions tracks.",
+      "Four scenario tracks are modeled, based on the range NOAA's 2022 technical report lays out for global mean sea level: Low (~0.3-1 ft by 2100), Intermediate (~1.5-2 ft by 2100), High (~3.5-5 ft by 2100), and Extreme (~6-7 ft by 2100).",
+      "The margin result equals elevation minus projected rise at your target year, and it reflects average sea level only — it does not add storm surge, which can temporarily push water 3 to 15+ feet higher during a hurricane, or king tides, which add roughly 1-2 feet on top of a normal high tide."
     ],
-    "outro": "Energy costs and incentives change by region and season. Check with your local utility for current rates."
+    "outro": "Because the margin number ignores surge, tides, subsidence, and local flood defenses, treat a positive margin as 'not yet underwater on an average day' rather than 'safe.' A property with 2 feet of margin in 2070 can still flood during a single storm that same year."
   },
   "faq": [
     {
-      "question": "How much will sea levels rise?",
-      "answer": "NOAA projects 1-6.5 feet of rise by 2100 depending on emissions. The current rate is ~3.6mm/year and accelerating. Even under best-case scenarios, at least 1 foot of rise is locked in from ice already melting."
+      "question": "How is this different from a FEMA flood map?",
+      "answer": "A FEMA flood map models current flood probability from storm surge, rainfall, and tides using historical and statistical data — it's what insurers and lenders actually price today. This calculator only compares your elevation to a projected future mean sea level under a chosen climate scenario. It's a forward-looking climate check, not a present-day flood probability model. Use both: this tool for directional risk decades out, a flood map for what's priced now."
     },
     {
-      "question": "What areas are most at risk?",
-      "answer": "South Florida, Louisiana Gulf Coast, Chesapeake Bay, NYC metro, and Pacific islands face the highest risk. Any coastal area below 10 feet elevation should plan for eventual flooding impacts."
+      "question": "Why does a property above current sea level still show flood risk?",
+      "answer": "Because the margin here is relative to average sea level, not storm conditions. A property at 4 feet of elevation can flood during a storm surge or king tide years or decades before mean sea level itself reaches 4 feet, because those events temporarily add roughly 1 to 15+ feet of water height on top of the baseline."
     },
     {
-      "question": "Does this account for storm surge?",
-      "answer": "No — this shows baseline sea level only. Hurricane storm surge adds 3-15+ feet. A Category 3 hurricane with 3 feet of sea level rise could push water 18+ feet above current sea level in vulnerable areas."
+      "question": "Why do the low and high scenarios diverge so much by 2100 but look similar through 2050?",
+      "answer": "Near-term rise is driven mostly by thermal expansion of ocean water, which is well constrained and similar across scenarios. The scenarios pull apart later mainly because of deep uncertainty in how fast the Greenland and West Antarctic ice sheets shed mass under continued warming — that uncertainty compounds after roughly 2060-2070."
     },
     {
-      "question": "Is the Sea Level Rise Calculator free to use?",
-      "answer": "Yes, completely free with no signup required. Use it as many times as you need — there are no limits or hidden fees."
+      "question": "Is some sea level rise already locked in no matter what happens with emissions?",
+      "answer": "Yes, roughly speaking. Oceans absorb heat slowly and ice sheets respond to warming over decades, so some further rise is already committed from warming that's already occurred. That's why even this calculator's low-emissions scenario doesn't show zero additional rise by 2100 — it shows roughly 1-2 feet."
     },
     {
-      "question": "How accurate is this calculator?",
-      "answer": "This calculator uses standard practical calculation formulas trusted by users. Results are reliable estimates for planning purposes. For critical decisions, we recommend consulting a qualified professional to verify."
+      "question": "Should I use this to decide whether to buy a specific coastal property?",
+      "answer": "Treat it as a starting filter, not a final answer. It gives a directional sense of how one elevation compares to published rise ranges. The actual decision should rest on a local flood-risk assessment, the property's current FEMA flood zone designation, and input from a local surveyor or insurer who knows the site's storm surge and subsidence history."
     }
   ],
   "relatedTools": [
@@ -50,70 +50,70 @@
     "air-quality-health-calculator"
   ],
   "howWeCalculate": {
-    "intro": "This sea level rise calculator uses established formulas and current data to provide accurate estimates.",
+    "intro": "The calculator interpolates published sea-level-rise milestones for your chosen scenario, then compares that projected figure against your entered elevation. It uses four scenario tracks modeled on NOAA's 2022 technical report: a low/intermediate-low track (roughly 1-2 feet of additional global mean sea level rise by 2100 if emissions are curbed) and a high/intermediate-high track (roughly 3.5-7 feet by 2100 under continued high emissions and faster ice-sheet loss). Between 2030 and 2100, rise is interpolated along the curve shape published for each scenario rather than as a straight line, because every scenario accelerates rather than rising at a constant rate.",
     "steps": [
-      "Enter your specific values into the calculator fields above",
-      "Our algorithm applies the relevant formulas using your inputs",
-      "Results are calculated instantly in your browser — nothing is sent to a server",
-      "Review the detailed breakdown to understand how each factor affects your result"
+      "Enter your property's elevation in feet above current mean sea level — check a recent survey, an elevation certificate, or your county's GIS elevation viewer rather than estimating it.",
+      "Pick a climate scenario. Low and intermediate tracks assume meaningful emissions reductions; high and extreme tracks assume emissions keep climbing and ice-sheet loss accelerates faster than the low end expects.",
+      "Pick a target year between 2030 and 2100. Scenarios differ little through roughly 2050 and diverge mainly afterward, so near-term and long-term checks on the same property can look very different.",
+      "The calculator interpolates the published rise figure for that scenario and year, subtracts it from your elevation to get the margin in feet, and labels the result with a risk tier."
     ],
-    "disclaimer": "These calculations are estimates based on standard formulas. For critical decisions, always consult a qualified professional."
+    "disclaimer": "These are illustrative projections drawn from published climate-science scenario ranges, in the style of NOAA's 2022 sea level rise technical report — not a precise prediction for any single property. Actual flood risk at a specific address also depends on local storm surge potential, tidal range, land subsidence, and nearby flood defenses such as levees or dunes, none of which this calculator models. For a property-level decision — buying, insuring, elevating, or relocating — a local flood-risk assessment or the current FEMA flood map for that address is the authoritative source, not this tool."
   },
   "whenToUse": {
-    "intro": "This sea level rise calculator is designed for anyone who needs quick, reliable estimates.",
+    "intro": "This calculator is useful any time you want a quick gut-check on how a specific elevation holds up against published sea-level-rise ranges, before moving on to a formal flood study.",
     "scenarios": [
-      "When you need a quick estimate before committing to a purchase or project",
-      "When comparing different options or scenarios side by side",
-      "When planning a budget and need to understand potential costs",
-      "When you want to verify a quote or estimate you've received",
-      "When teaching or learning about the concepts behind these calculations"
+      "Evaluating a coastal property before a purchase, to see whether its elevation clears or falls short of projected sea level for a year that matches your expected ownership horizon, such as 2055 on a 30-year mortgage taken out in 2025.",
+      "Comparing the same elevation under a low-emissions track versus a high-emissions track, to see how much of the long-run risk depends on future emissions decisions versus rise that's already effectively locked in.",
+      "Sanity-checking a contractor's, realtor's, or insurer's claim about a property's long-term flood exposure against NOAA-style published scenario ranges.",
+      "Deciding how much margin to build in when elevating a structure, raising a foundation, or setting fill height for new coastal construction.",
+      "Explaining, with an actual number, why a property sitting above sea level today isn't guaranteed to stay there by 2070 or 2100."
     ]
   },
   "category": "climate",
-  "lastUpdated": "2026-03-11",
+  "lastUpdated": "2027-01-01",
   "contentIntro": {
     "sections": [
       {
-        "title": "What Is the Sea Level Rise Calculator?",
-        "body": "The Sea Level Rise Calculator is a free online tool designed for users who need quick, accurate calculations in the practical calculation space. By entering your property elevation, climate scenario, target year, you get instant results including projected rise by target year, safety margin, risk level. No formulas to memorize, no spreadsheets to build — just enter your numbers and get the answer in seconds. Whether you're a beginner or experienced professional, this calculator saves you time and eliminates guesswork."
+        "title": "What the Sea Level Rise Calculator Measures",
+        "body": "This tool answers a narrow question: given a property's elevation above current mean sea level, how much margin is left once projected sea level rise reaches a chosen target year under a chosen emissions scenario? Enter the property's elevation in feet, pick one of four scenario tracks, and pick a year between 2030 and 2100. The output is the projected rise for that year and scenario, the remaining margin (elevation minus projected rise), and a risk label. It isn't a substitute for a FEMA flood map or a site-specific flood study — it's a back-of-envelope check against published climate-science ranges, focused on one property's elevation rather than regional or economic impact."
       },
       {
-        "title": "Why This Calculation Matters",
-        "body": "Getting projected rise by target year right can make the difference between success and costly mistakes. In practical calculation, small errors compound quickly. Manual calculations are error-prone and time-consuming, especially under pressure. This calculator applies proven formulas used by users worldwide, giving you confidence that your numbers are correct. Use it to get accurate results with precision and avoid common pitfalls that trip up beginners."
+        "title": "The Baseline: How Much Sea Level Has Already Risen",
+        "body": "Global mean sea level has risen roughly 8-9 inches (about 21-24 cm) since 1880, and the pace hasn't been steady — it has roughly tripled since the early 1990s as ocean warming and ice-sheet melt, particularly from Greenland and West Antarctica, have accelerated. That history matters because every projection is built on top of it: a scenario that shows '2 feet by 2100' means 2 feet on top of a baseline that's already moving faster than it used to, not 2 feet spread evenly from today forward."
       },
       {
-        "title": "When Should You Use This Calculator?",
-        "body": "This tool is most useful when you know your property elevation and need to find the right projected rise by target year. It's also great for quick estimates before committing to a decision, and to double-check manual calculations or professional quotes, and when comparing different scenarios side by side. Bookmark this page and come back whenever you need a fast, reliable answer — the calculator is always free and requires no signup."
+        "title": "A Worked Example: 4 Feet of Elevation, Two Scenarios",
+        "body": "Take a property sitting at 4 feet above current mean sea level — a common elevation for older homes in coastal neighborhoods platted before modern flood-zone mapping. Run it against NOAA's intermediate scenario for 2070, which assumes moderate emissions cuts: projected rise reaches roughly 1.5 feet relative to a 2000 baseline, leaving about 2.5 feet of margin (4 ft − 1.5 ft ≈ 2.5 ft) on an average day in 2070. Now run the same property against the high scenario for 2100, which assumes continued high emissions and faster-than-expected ice-sheet loss: projected rise reaches roughly 5.5 feet, giving a margin of about −1.5 feet (4 ft − 5.5 ft ≈ −1.5 ft) — meaning average sea level alone, with no storm involved, would sit about a foot and a half above where the property's ground floor currently stands. Run both the scenario and the year together, because either one alone can make the same 4-foot property look comfortable or already submerged."
       }
     ]
   },
   "howToSteps": [
     {
-      "title": "Enter Your Property Elevation (feet above sea level)",
-      "description": "Type or select your property elevation in the field provided. Use the most accurate value available for best results."
+      "title": "Look Up Your Property's Elevation",
+      "description": "Find elevation above mean sea level from a survey, an elevation certificate, or your county's GIS elevation viewer — not from the street address or a rough guess. At these margins, a single foot of error changes the answer."
     },
     {
-      "title": "Enter Your Climate Scenario",
-      "description": "Type or select your climate scenario in the field provided. Use the most accurate value available for best results."
+      "title": "Choose a Climate Scenario",
+      "description": "Pick low, intermediate, or high emissions depending on whether you want a conservative check, a middle-of-the-range estimate, or a stress test against the faster end of published projections."
     },
     {
-      "title": "Enter Your Target Year",
-      "description": "Type or select your target year in the field provided. Use the most accurate value available for best results."
+      "title": "Choose a Target Year",
+      "description": "Pick how far out to look. A 2050 check suits a near-term purchase or mortgage horizon; 2100 stress-tests the property against the full long-run projection range."
     },
     {
-      "title": "Click Calculate",
-      "description": "Hit the Calculate button to run the numbers. Results appear instantly below."
+      "title": "Run the Calculation",
+      "description": "The tool subtracts the projected rise for your chosen scenario and year from your entered elevation to produce a margin in feet, then labels the result with a risk tier."
     },
     {
-      "title": "Review Your Results",
-      "description": "Check your projected rise by target year, safety margin, risk level. Use these figures to inform your next decision or compare against alternative scenarios."
+      "title": "Read the Margin, Not Just the Risk Label",
+      "description": "A small positive margin (under about 2 feet) deserves the same follow-up as a negative one — pull a FEMA flood map or local flood-risk study before treating the number as a final answer."
     }
   ],
   "tips": [
-    "Double-check your property elevation before calculating — even small input errors can significantly change your results.",
-    "Run the calculator with different values to compare scenarios and find the optimal approach for your situation.",
-    "Pay attention to both projected rise by target year and safety margin — they work together to give you the full picture.",
-    "Bookmark this page for quick access next time you need to get accurate results.",
-    "If you're unsure about your target year, start with a conservative estimate and adjust from there."
+    "Use elevation relative to mean sea level, not relative to the street or your basement floor — those are different reference points, and mixing them up throws off the margin.",
+    "Run the same elevation against both the intermediate and high scenarios for the same year. The gap between those two results is a rough measure of how much of your risk depends on future emissions decisions versus rise that's already locked in.",
+    "A positive margin at your target year doesn't mean no flooding before then — storm surge and king tides add temporary water height on top of the baseline, so a property can flood for a day or two well before mean sea level permanently reaches its elevation.",
+    "If elevation and projected rise land within about 2 feet of each other for your scenario, treat that as a signal to pull an actual FEMA flood map or local elevation-certificate data rather than relying on this estimate alone.",
+    "Check elevation from a recent survey or your county's GIS elevation layer — older deed records and rough online estimators can be off by a foot or more, which matters a great deal at these margins."
   ]
 }
